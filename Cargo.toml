@@ -1,6 +1,6 @@
 [package]
 name = "keri-http-auth"
-version = "0.2.0"
+version = "0.3.0"
 description = "KERI HTTP message signatures and request authentication"
 edition = "2024"
 rust-version = "1.97"
