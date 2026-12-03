@@ -13,12 +13,12 @@ use keri_cesr::crypto::verifier::VerificationKey;
 
 use crate::authentication::{AuthenticationError, RequestSigner, find_signature};
 use crate::fields::{FieldText, SIGNATURE_HEADER_NAME, SignatureHeader};
-use crate::header::{HeaderName, HeaderValue, Headers};
 use crate::input::{
     ED25519_ALGORITHM, InputLabel, RequestTarget, SIGNATURE_INPUT_HEADER_NAME, SIGNIFY_RESOURCE_HEADER_NAME,
     SIGNIFY_TIMESTAMP_HEADER_NAME, SignatureComponent, SignatureInput, SignatureInputBuilder, SignatureInputHeader,
 };
 use crate::timestamp::SignifyTimestamp;
+use keri_http::header::{HeaderName, HeaderValue, Headers};
 
 /// Finds the key a controller signs requests with.
 pub trait KeyLookup {

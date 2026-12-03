@@ -10,6 +10,7 @@ cargo-fuzz = true
 [dependencies]
 keri-http-auth = { path = ".." }
 keri-cesr = { version = "0.1.0", features = ["crypto"] }
+keri-http = "0.1.0"
 libfuzzer-sys = "0.4.13"
 
 [[bin]]

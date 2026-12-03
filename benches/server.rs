@@ -6,8 +6,8 @@ use std::time::SystemTime;
 use criterion::{Criterion, criterion_group, criterion_main};
 use keri_cesr::crypto::salt::{KeyDerivationProfile, Salt, SecurityTier};
 use keri_cesr::crypto::verifier::{KeyTransferability, VerificationKey};
+use keri_http::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::authentication::RequestSigner;
-use keri_http_auth::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::input::{RequestTarget, default_components};
 use keri_http_auth::server::{KeyLookup, RequestVerifier};
 

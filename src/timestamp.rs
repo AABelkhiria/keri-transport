@@ -8,7 +8,7 @@ use core::fmt;
 use std::error::Error;
 use std::time::{Duration, SystemTime};
 
-use crate::header::{HeaderError, HeaderValue};
+use keri_http::header::{HeaderError, HeaderValue};
 
 /// The exact width of the rendered value, `1970-01-01T00:00:00.000000+00:00`.
 pub const TIMESTAMP_WIDTH: usize = 32;

@@ -30,7 +30,7 @@ use std::error::Error;
 use std::str::FromStr;
 
 use crate::fields::{FieldText, SignatureFieldError};
-use crate::header::{HeaderError, HeaderName, Headers};
+use keri_http::header::{HeaderError, HeaderName, Headers};
 
 /// Name of the header this module formats and parses.
 pub const SIGNATURE_INPUT_HEADER_NAME: &str = "Signature-Input";
@@ -1293,7 +1293,7 @@ impl Error for SignatureInputError {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::header::HeaderValue;
+    use keri_http::header::HeaderValue;
     use std::error::Error;
 
     const KEYID: &str = "DN54yRad_BTqgZYUSi_NthRBQrxSnqQdJXWI5UHcGOQt";

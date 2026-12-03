@@ -11,8 +11,8 @@ use std::hint::black_box;
 use criterion::{Criterion, criterion_group, criterion_main};
 use keri_cesr::crypto::salt::{KeyDerivationProfile, Salt, SecurityTier};
 use keri_cesr::crypto::verifier::{KeyTransferability, VerificationKey};
+use keri_http::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::authentication::{RequestSigner, ResponseVerifier};
-use keri_http_auth::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::input::{RequestTarget, SignatureInputHeader, default_components};
 
 /// The headers of a typical request, two of which the signature covers.

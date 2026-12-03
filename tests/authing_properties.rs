@@ -4,9 +4,9 @@ use std::sync::OnceLock;
 
 use keri_cesr::crypto::salt::{KeyDerivationProfile, Salt, SecurityTier};
 use keri_cesr::crypto::verifier::KeyTransferability;
+use keri_http::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::authentication::{AuthenticationError, RequestSigner, ResponseVerifier};
 use keri_http_auth::fields::FieldText;
-use keri_http_auth::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::input::{
     InputLabel, MAX_COMPONENTS, MAX_PARAMETER_INTEGER, MAX_SIGNATURE_INPUT_BYTES, RequestTarget, SignatureComponent,
     SignatureInput, SignatureInputBuilder, SignatureInputError, SignatureInputHeader, default_components,

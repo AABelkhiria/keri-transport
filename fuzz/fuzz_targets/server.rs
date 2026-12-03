@@ -6,7 +6,7 @@
 use std::time::SystemTime;
 
 use keri_cesr::crypto::verifier::VerificationKey;
-use keri_http_auth::header::{HeaderName, HeaderValue, Headers};
+use keri_http::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::input::{RequestTarget, SignatureInputHeader};
 use keri_http_auth::server::{KeyLookup, RequestVerifier, canonical_path};
 use libfuzzer_sys::fuzz_target;

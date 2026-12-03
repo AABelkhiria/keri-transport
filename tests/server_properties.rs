@@ -6,9 +6,9 @@ use std::time::{Duration, SystemTime};
 
 use keri_cesr::crypto::salt::{KeyDerivationProfile, Salt, SecurityTier};
 use keri_cesr::crypto::verifier::{KeyTransferability, VerificationKey};
+use keri_http::header::{HeaderName, HeaderValue, Headers, MAX_HEADER_VALUE_BYTES};
 use keri_http_auth::authentication::RequestSigner;
 use keri_http_auth::fields::FieldText;
-use keri_http_auth::header::{HeaderName, HeaderValue, Headers, MAX_HEADER_VALUE_BYTES};
 use keri_http_auth::input::{
     InputLabel, RequestTarget, SignatureComponent, SignatureInputBuilder, SignatureInputError, SignatureInputHeader,
     default_components,

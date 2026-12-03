@@ -24,18 +24,18 @@ use crate::fields::{
     FieldText, SIGNATURE_HEADER_NAME, SignageBuilder, SignageMarkers, SignatureFieldError, SignatureHeader,
     UnindexedMarker,
 };
-use crate::header::{HeaderError, HeaderName, HeaderValue, Headers};
 use crate::input::{
     ED25519_ALGORITHM, InputLabel, RequestTarget, SIGNATURE_INPUT_HEADER_NAME, SignatureComponent, SignatureInput,
     SignatureInputBuilder, SignatureInputError, SignatureInputHeader,
 };
+use keri_http::header::{HeaderError, HeaderName, HeaderValue, Headers};
 
 /// Signs requests with one private key.
 ///
 /// ```
 /// use keri_cesr::crypto::salt::{Salt, SecurityTier};
 /// use keri_cesr::crypto::verifier::KeyTransferability;
-/// use keri_http_auth::header::{HeaderName, HeaderValue, Headers};
+/// use keri_http::header::{HeaderName, HeaderValue, Headers};
 /// use keri_http_auth::authentication::RequestSigner;
 /// use keri_http_auth::input::{RequestTarget, default_components};
 ///

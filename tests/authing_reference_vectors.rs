@@ -9,9 +9,9 @@ use std::error::Error;
 
 use keri_cesr::crypto::salt::{Salt, SecurityTier};
 use keri_cesr::crypto::verifier::{KeyTransferability, VerificationKey};
+use keri_http::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::authentication::{AuthenticationError, RequestSigner, ResponseVerifier};
 use keri_http_auth::fields::{FieldText, SignatureHeader};
-use keri_http_auth::header::{HeaderName, HeaderValue, Headers};
 use keri_http_auth::input::{
     InputLabel, RequestTarget, SignatureComponent, SignatureInput, SignatureInputBuilder, SignatureInputError,
     SignatureInputHeader, default_components,
