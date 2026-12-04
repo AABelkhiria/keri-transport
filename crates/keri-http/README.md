@@ -46,7 +46,7 @@ cargo test
 Fixtures are generated from a pinned keripy:
 
 ```bash
-uv run --locked --project tools/reference-vectors python tools/reference-vectors/regenerate.py --check
+uv run --locked --python 3.12 --project tools/reference-vectors python tools/reference-vectors/regenerate.py --check
 ```
 
 Fuzz targets (`cesr`, `sse`, `message`) need a nightly toolchain:

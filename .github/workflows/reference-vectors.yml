@@ -48,6 +48,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
+          # The fixtures pin hio 0.6.19, which the lockfile selects only below Python 3.13.1.
+          python-version: "3.12"
           enable-cache: true
           cache-dependency-glob: crates/${{ matrix.crate }}/tools/reference-vectors/uv.lock
       # pysodium loads libsodium at import time.
