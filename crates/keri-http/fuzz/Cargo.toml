@@ -1,0 +1,35 @@
+[package]
+name = "keri-http-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+keri-http = { path = ".." }
+libfuzzer-sys = "0.4.13"
+
+[[bin]]
+name = "cesr"
+path = "fuzz_targets/cesr.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "sse"
+path = "fuzz_targets/sse.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "message"
+path = "fuzz_targets/message.rs"
+test = false
+doc = false
+bench = false

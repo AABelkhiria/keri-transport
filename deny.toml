@@ -1,4 +1,4 @@
-# cargo-deny policy for keri-http-auth.
+# cargo-deny policy for the workspace.
 
 [graph]
 all-features = true
@@ -9,13 +9,14 @@ allow = [
     "MIT",
     "Apache-2.0",
     "BSD-3-Clause",
+    "ISC",
     "Unicode-3.0",
 ]
 confidence-threshold = 0.8
 
 [[licenses.exceptions]]
-# `(MIT OR Apache-2.0) AND NCSA` exists only in the fuzz workspace's libFuzzer harness, which is development tooling and
-# never linked into the SDK.
+# `(MIT OR Apache-2.0) AND NCSA` exists only in the fuzz crates' libFuzzer harness, which is development tooling and
+# never linked into a published crate.
 crate = "libfuzzer-sys"
 allow = ["NCSA"]
 

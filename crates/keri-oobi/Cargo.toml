@@ -1,0 +1,33 @@
+[package]
+name = "keri-oobi"
+version = "0.1.0"
+description = "KERI OOBI resolution: the URL grammar, durable records and the resolution state machine"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/keri-oobi"
+readme = "README.md"
+keywords = ["keri", "oobi", "discovery", "http", "witness"]
+categories = ["network-programming", "web-programming::http-client"]
+exclude = ["tools/"]
+
+[dependencies]
+keri-http.workspace = true
+keri-http-client.workspace = true
+
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt"] }
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+tokio = { workspace = true, features = ["macros", "rt"] }
+
+[[bench]]
+name = "oobiery"
+harness = false
+
+[lints]
+workspace = true

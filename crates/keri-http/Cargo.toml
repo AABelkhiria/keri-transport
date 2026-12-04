@@ -1,0 +1,36 @@
+[package]
+name = "keri-http"
+version = "0.1.0"
+description = "HTTP messages for KERI: validated headers, URLs, requests and responses, CESR over HTTP, and server-sent events"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/keri-http"
+readme = "README.md"
+keywords = ["keri", "cesr", "http", "sse", "header"]
+categories = ["web-programming", "parser-implementations"]
+exclude = ["tools/"]
+
+[dependencies]
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+
+[[bench]]
+name = "cesr"
+harness = false
+
+[[bench]]
+name = "sse"
+harness = false
+
+[[bench]]
+name = "message"
+harness = false
+
+[lints]
+workspace = true

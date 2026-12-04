@@ -3,14 +3,14 @@ name: Reference vectors
 on:
   pull_request:
     paths:
-      - "fixtures/**"
-      - "tools/reference-vectors/**"
+      - "crates/*/fixtures/**"
+      - "crates/*/tools/reference-vectors/**"
       - ".github/workflows/reference-vectors.yml"
   push:
     branches: [main]
     paths:
-      - "fixtures/**"
-      - "tools/reference-vectors/**"
+      - "crates/*/fixtures/**"
+      - "crates/*/tools/reference-vectors/**"
       - ".github/workflows/reference-vectors.yml"
   workflow_dispatch:
 
@@ -18,15 +18,41 @@ permissions:
   contents: read
 
 jobs:
-  regenerate-and-compare:
-    name: Regenerate and compare
+  signify-ts:
+    name: Regenerate and compare (keri-http-auth)
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: crates/keri-http-auth
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: tools/reference-vectors/package-lock.json
+          cache-dependency-path: crates/keri-http-auth/tools/reference-vectors/package-lock.json
       - run: npm ci --prefix tools/reference-vectors
       - run: npm run --prefix tools/reference-vectors check
+
+  keripy:
+    name: Regenerate and compare (${{ matrix.crate }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        crate: [keri-http, keri-http-server, keri-oobi]
+    defaults:
+      run:
+        working-directory: crates/${{ matrix.crate }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          # The fixtures pin hio 0.6.19, which the lockfile selects only below Python 3.13.1.
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: crates/${{ matrix.crate }}/tools/reference-vectors/uv.lock
+      # pysodium loads libsodium at import time.
+      - run: sudo apt-get install -y --no-install-recommends libsodium23
+      - run: uv sync --locked --project tools/reference-vectors
+      - run: uv run --locked --project tools/reference-vectors python tools/reference-vectors/regenerate.py --check

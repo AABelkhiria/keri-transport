@@ -1,0 +1,28 @@
+[package]
+name = "keri-http-client-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+keri-http-client = { path = ".." }
+libfuzzer-sys = "0.4.13"
+
+[[bin]]
+name = "retry"
+path = "fuzz_targets/retry.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "transport"
+path = "fuzz_targets/transport.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,28 @@
+[package]
+name = "keri-oobi-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+keri-oobi = { path = ".." }
+libfuzzer-sys = "0.4.13"
+
+[[bin]]
+name = "url"
+path = "fuzz_targets/url.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "oobiery"
+path = "fuzz_targets/oobiery.rs"
+test = false
+doc = false
+bench = false

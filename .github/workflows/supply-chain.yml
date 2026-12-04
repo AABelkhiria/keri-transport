@@ -3,19 +3,15 @@ name: Supply chain
 on:
   pull_request:
     paths:
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "fuzz/Cargo.toml"
-      - "fuzz/Cargo.lock"
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
       - "deny.toml"
       - ".github/workflows/supply-chain.yml"
   push:
     branches: [main]
     paths:
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "fuzz/Cargo.toml"
-      - "fuzz/Cargo.lock"
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
       - "deny.toml"
       - ".github/workflows/supply-chain.yml"
   schedule:
@@ -33,10 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: EmbarkStudios/cargo-deny-action@v2
-        with:
-          command: check
-      - uses: EmbarkStudios/cargo-deny-action@v2
-        with:
-          command: check
-          manifest-path: fuzz/Cargo.toml
+      - run: rustup toolchain install
+      - uses: taiki-e/install-action@cargo-deny
+      - run: cargo deny check
+      - name: Check the fuzz crates
+        run: |
+          for manifest in crates/*/fuzz/Cargo.toml; do
+            cargo deny --manifest-path "$manifest" check
+          done

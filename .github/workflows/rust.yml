@@ -22,19 +22,28 @@ jobs:
       - run: rustup toolchain install
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all -- --check
-      - run: cargo fmt --manifest-path fuzz/Cargo.toml -- --check
-      - run: cargo clippy --all-targets
-      - run: cargo test
-      - run: cargo doc --no-deps
+      - name: Check the fuzz crates' formatting
+        run: |
+          for manifest in crates/*/fuzz/Cargo.toml; do
+            cargo fmt --manifest-path "$manifest" -- --check
+          done
+      - run: cargo clippy --workspace --all-targets
+      - run: cargo test --workspace
+      - run: cargo doc --workspace --no-deps
 
   fuzz-build:
-    name: Fuzz build
+    name: Fuzz build (${{ matrix.crate }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        crate: [keri-http, keri-http-client, keri-http-server, keri-http-auth, keri-oobi]
     steps:
       - uses: actions/checkout@v4
       - run: rustup toolchain install nightly-2026-08-03 --profile minimal
       - uses: Swatinem/rust-cache@v2
         with:
-          workspaces: fuzz
+          workspaces: crates/${{ matrix.crate }}/fuzz
       - run: cargo +nightly-2026-08-03 install cargo-fuzz --version 0.13.2 --locked
       - run: cargo +nightly-2026-08-03 fuzz build
+        working-directory: crates/${{ matrix.crate }}

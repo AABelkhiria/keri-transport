@@ -1,0 +1,38 @@
+[package]
+name = "keri-http-auth"
+version = "0.3.0"
+description = "KERI HTTP message signatures and request authentication"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/keri-http-auth"
+readme = "README.md"
+keywords = ["keri", "signify", "http", "signature", "authentication"]
+categories = ["authentication", "web-programming"]
+exclude = ["tools/"]
+
+[dependencies]
+keri-cesr.workspace = true
+keri-http.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+
+[[bench]]
+name = "ending"
+harness = false
+
+[[bench]]
+name = "authing"
+harness = false
+
+[[bench]]
+name = "server"
+harness = false
+
+[lints]
+workspace = true

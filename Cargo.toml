@@ -1,45 +1,46 @@
-[package]
-name = "keri-http-auth"
-version = "0.2.0"
-description = "KERI HTTP message signatures and request authentication"
+[workspace]
+resolver = "3"
+members = [
+    "crates/keri-http",
+    "crates/keri-http-auth",
+    "crates/keri-http-client",
+    "crates/keri-http-server",
+    "crates/keri-oobi",
+]
+exclude = [
+    "crates/keri-http/fuzz",
+    "crates/keri-http-auth/fuzz",
+    "crates/keri-http-client/fuzz",
+    "crates/keri-http-server/fuzz",
+    "crates/keri-oobi/fuzz",
+]
+
+[workspace.package]
 edition = "2024"
 rust-version = "1.97"
 license = "Apache-2.0 OR MIT"
-repository = "https://github.com/AABelkhiria/keri-http-auth"
-documentation = "https://docs.rs/keri-http-auth"
-readme = "README.md"
-keywords = ["keri", "signify", "http", "signature", "authentication"]
-categories = ["authentication", "web-programming"]
-exclude = [".github/", "tools/", "deny.toml", "rustfmt.toml", "rust-toolchain.toml", ".gitignore"]
+repository = "https://github.com/AABelkhiria/keri-transport"
 
-[dependencies]
+[workspace.dependencies]
 keri-cesr = { version = "0.1.0", features = ["crypto"] }
+keri-http = { version = "0.1.0", path = "crates/keri-http" }
+keri-http-client = { version = "0.1.0", path = "crates/keri-http-client" }
 
-[dev-dependencies]
+serde = { version = "1.0.228", default-features = false }
+serde_json = { version = "1.0.151", default-features = false, features = ["std"] }
+tokio = { version = "1.53.1", default-features = false }
+
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 proptest = { version = "1.11.0", default-features = false, features = ["std"] }
-serde = { version = "1.0.228", features = ["derive"] }
-serde_json = { version = "1.0.151", default-features = false, features = ["std"] }
+tower = { version = "0.5.3", default-features = false, features = ["util"] }
 
-[[bench]]
-name = "ending"
-harness = false
-
-[[bench]]
-name = "authing"
-harness = false
-
-[[bench]]
-name = "server"
-harness = false
-
-[lints.rust]
+[workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
 unreachable_pub = "warn"
 unused_must_use = "deny"
 
-[lints.clippy]
+[workspace.lints.clippy]
 all = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 cargo = { level = "deny", priority = -1 }
