@@ -1,0 +1,36 @@
+[package]
+name = "keri-http-server"
+version = "0.1.0"
+description = "The axum routes KERI services share: CESR streams received over HTTP and OOBI answers"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/keri-http-server"
+readme = "README.md"
+keywords = ["keri", "cesr", "http", "axum", "oobi"]
+categories = ["web-programming::http-server", "network-programming"]
+exclude = ["tools/"]
+
+[dependencies]
+keri-http.workspace = true
+
+axum = { version = "0.8.9", default-features = false }
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "time"] }
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+tokio = { workspace = true, features = ["macros", "rt", "rt-multi-thread", "test-util"] }
+tower.workspace = true
+
+[[bench]]
+name = "ingest"
+harness = false
+
+[lints]
+workspace = true
