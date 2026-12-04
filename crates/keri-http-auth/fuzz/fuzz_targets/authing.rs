@@ -8,8 +8,8 @@
 use std::sync::OnceLock;
 
 use keri_cesr::crypto::verifier::VerificationKey;
-use keri_http_auth::authentication::{AuthenticationError, ResponseVerifier};
 use keri_http::header::{HeaderError, HeaderName, HeaderValue, Headers};
+use keri_http_auth::authentication::{AuthenticationError, ResponseVerifier};
 use keri_http_auth::input::{
     InputLabel, MAX_SIGNATURE_INPUT_BYTES, RequestTarget, SignatureComponent, SignatureInputBuilder,
     SignatureInputError, SignatureInputHeader,
