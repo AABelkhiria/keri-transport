@@ -2,12 +2,14 @@
 /target/
 
 # Fuzzing (cargo-fuzz)
-/fuzz/target/
-/fuzz/corpus/
-/fuzz/artifacts/
+/crates/*/fuzz/target/
+/crates/*/fuzz/corpus/
+/crates/*/fuzz/artifacts/
 
-# Reference-vector generator (tools/reference-vectors)
-/tools/reference-vectors/node_modules/
+# Reference-vector generators (crates/*/tools/reference-vectors)
+/crates/*/tools/reference-vectors/node_modules/
+/crates/*/tools/reference-vectors/.venv/
+__pycache__/
 
 # Rustfmt backups and coverage profiles
 *.rs.bk
