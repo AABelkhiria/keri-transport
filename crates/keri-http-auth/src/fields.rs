@@ -1,25 +1,16 @@
 //! The KERI `Signature` header format.
 //!
-//! A request carries its signatures in one `Signature` header. The value is a comma-separated list
-//! of *signages*, each a semicolon-separated list of `name="value"` items: a required `indexed`
-//! flag, optional `signer`, `ordinal`, `digest`, and `kind` parameters, and then one item per
-//! signature, whose name is the marker's tag.
+//! The value is a comma-separated list of *signages*, each a semicolon-separated list of
+//! `name="value"` items: a required `indexed` flag, optional `signer`, `ordinal`, `digest` and
+//! `kind` parameters, then one item per signature named by the marker's tag.
 //!
 //! ```text
 //! indexed="?1";signer="EGqH…";kind="CESR";0="AACs…";1="ABDs…"
 //! ```
 //!
-//! # Why a dedicated parser
-//!
-//! The format resembles an RFC 8941 structured-field list but is not one: a signage's leading
-//! `indexed="?1"` is a parameter with no bare item in front of it, so no conforming structured-
-//! field parser accepts it, so the parser here is hand-written and strict rather than a library's.
-//!
-//! # Strictness
-//!
-//! Tags and values are validated [`FieldText`], which excludes the delimiters `"`, `;`, `,`, `=`
-//! and every space and control byte, so neither can forge a field: a tag of `a";b="c` and a value
-//! of `val";indexed="?0` are both refused at construction.
+//! The format resembles an RFC 8941 list but is not one, so the parser is hand-written and strict.
+//! Tags and values are [`FieldText`], which refuses delimiters, spaces and control bytes, so neither
+//! can forge a field.
 
 use core::fmt;
 use std::borrow::Cow;
@@ -62,9 +53,6 @@ const FALSE_FLAGS: [&str; 5] = [INDEXED_FALSE, "no", "false", "False", "off"];
 const TRUE_FLAGS: [&str; 5] = [INDEXED_TRUE, "yes", "true", "True", "on"];
 
 /// Largest header value this module parses or produces, in bytes.
-///
-/// A signage carrying three signatures is roughly 300 bytes, and common server limits for a single
-/// header are 8 KiB, so this is generous while still bounding what a peer can make this allocate.
 pub const MAX_HEADER_BYTES: usize = 16 * 1024;
 
 /// Largest tag or parameter value, in bytes.
@@ -72,12 +60,8 @@ pub const MAX_FIELD_TEXT_BYTES: usize = 1024;
 
 /// One validated tag or parameter value.
 ///
-/// The accepted bytes are printable ASCII excluding `"`, `;`, `,`, `=`, and space, which is
-/// exactly what the header grammar can carry unambiguously. Qualified CESR material, identifier
-/// prefixes, digests, and hexadecimal ordinals all satisfy it.
-///
-/// The `signer`, `ordinal`, and `digest` parameters stay text here: their types belong to the KERI
-/// event layer above this crate.
+/// Accepts printable ASCII except `"`, `;`, `,`, `=` and space. Qualified CESR material,
+/// identifier prefixes, digests and hexadecimal ordinals all satisfy it.
 ///
 /// ```
 /// use keri_http_auth::fields::FieldText;
@@ -179,8 +163,7 @@ impl IndexedMarker {
 
     /// Names the signature explicitly.
     ///
-    /// A tag equal to the signature's own index is the default form, so it is stored as absent:
-    /// the two spellings are the same header, and normalizing here keeps them the same value.
+    /// A tag equal to the signature's own index is stored as absent, so both spellings compare equal.
     ///
     /// # Errors
     ///
@@ -242,8 +225,8 @@ impl UnindexedMarker {
 
     /// Names the signature explicitly.
     ///
-    /// A tag equal to the signature's own verification key is the default form, so it is stored as
-    /// absent, exactly as [`IndexedMarker::named`] normalizes an index tag.
+    /// A tag equal to the signature's own verification key is stored as absent, as in
+    /// [`IndexedMarker::named`].
     ///
     /// # Errors
     ///
@@ -421,8 +404,7 @@ impl Signage {
 
     /// Returns the marker serialization as written.
     ///
-    /// `None` means the `kind` parameter is absent, which a parser reads as [`CESR_KIND`]. The
-    /// distinction is kept because it changes the header's bytes.
+    /// `None` means the parameter is absent, which a parser reads as [`CESR_KIND`].
     #[must_use]
     pub fn kind(&self) -> Option<&str> {
         self.kind.as_ref().map(FieldText::as_str)
@@ -541,8 +523,7 @@ impl SignageBuilder {
 
     /// Writes the `kind` parameter, which is omitted by default.
     ///
-    /// CESR markers accept only [`CESR_KIND`], and opaque markers require anything else: a parser
-    /// decides how to read the values from this parameter, so the two must agree.
+    /// CESR markers accept only [`CESR_KIND`]; opaque markers require any other kind.
     #[must_use]
     pub fn kind(mut self, kind: FieldText) -> Self {
         self.kind = Some(kind);
@@ -665,9 +646,8 @@ impl SignatureHeader {
 
     /// Parses one complete header value.
     ///
-    /// Whitespace around the `,` and `;` separators is ignored, which is what an HTTP intermediary
-    /// may introduce when it merges repeated headers. Whitespace anywhere else is refused, because
-    /// no tag or value can contain it.
+    /// Whitespace around `,` and `;` is ignored, as an intermediary merging headers may add it;
+    /// whitespace elsewhere is refused.
     ///
     /// # Errors
     ///
@@ -807,8 +787,7 @@ fn parse_markers(
         .into_iter()
         .map(|(tag, value)| {
             let signature = UnindexedSignature::from_qb64(&value).map_err(SignatureFieldError::crypto)?;
-            // The default tag is the verification key itself, so a tag that parses as one is
-            // attached to the signature rather than kept as a name.
+            // A tag that parses as a verification key is attached to the signature.
             let signature = match VerificationKey::from_qb64(&tag) {
                 Ok(key) => signature.with_verifier(key).map_err(SignatureFieldError::crypto)?,
                 Err(_) => signature,
@@ -1379,15 +1358,12 @@ mod tests {
 
     #[test]
     fn a_marker_tag_that_names_a_key_must_verify_its_signature() -> Result<(), Box<dyn Error>> {
-        // The tag claims which key signed; a mismatched pair is refused rather than recorded.
+        // A wrong Ed25519 key parses; the caller verifies the signature itself.
         let mismatched = format!(r#"indexed="?0";{}="{}""#, VERFERS[1], CIGARS[0]);
-        // Both are Ed25519, so the pair is merely wrong rather than incompatible: it parses, and
-        // the caller verifies the signature itself.
         let header = SignatureHeader::parse(&mismatched)?;
         assert_eq!(header.to_header_value()?, mismatched);
 
-        // A key of another algorithm cannot be attached to this signature at all, so the claim is
-        // refused rather than recorded as a name.
+        // A key of another algorithm cannot be attached to this signature, so it is refused.
         let incompatible = format!(
             r#"indexed="?0";1AAIA-blKBTkTkEEOX_Yq3i3KxZJvcHarPfu_crKVwcfEwvQ="{}""#,
             CIGARS[0]
@@ -1404,8 +1380,7 @@ mod tests {
         Ok(())
     }
 
-    /// Regression: the fuzzer built a marker explicitly tagged `0` whose signature already had
-    /// index 0, so the rendered header was right but the parsed value differed from the built one.
+    /// An explicit tag equal to the default must round-trip to an equal value.
     #[test]
     fn an_explicit_tag_equal_to_the_default_is_canonical() -> Result<(), Box<dyn Error>> {
         let signature = IndexedSignature::from_qb64(SIGERS[0])?;

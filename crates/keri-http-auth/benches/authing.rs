@@ -1,10 +1,5 @@
-//! Microbenchmarks for request authentication.
-//!
-//! Every request a Signify client sends is canonicalized, signed, and gets two headers rendered;
-//! every response it receives is canonicalized again, parsed, and verified. Both sit on the hot
-//! path of the whole SDK, and both run over attacker-influenced content. The measured shapes are
-//! the common case: the four default components over
-//! a five-header message.
+//! Microbenchmarks for request authentication: signing a request and verifying a response, with the
+//! four default components over a five-header message.
 
 use std::hint::black_box;
 
@@ -37,8 +32,7 @@ fn build_headers() -> Option<Headers> {
 }
 
 fn benchmark_authing(criterion: &mut Criterion) {
-    // Key derivation is setup, not the subject: the temporary Argon2 profile keeps it out of the
-    // measurement entirely.
+    // Key derivation is setup, so the cheap temporary Argon2 profile is used.
     let (Ok(salt), Some(headers), Ok(target)) = (
         Salt::from_raw(b"0123456789abcdef", SecurityTier::Low),
         build_headers(),

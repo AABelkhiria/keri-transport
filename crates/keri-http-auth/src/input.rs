@@ -1,8 +1,7 @@
 //! The `Signature-Input` header and the signature base it describes.
 //!
-//! A signed request carries two headers. `Signature` holds the signature material and is
-//! [`crate::fields`]' concern; `Signature-Input` says *what* that signature covers, and
-//! the bytes actually signed — the **signature base** — are derived from it:
+//! `Signature-Input` says what a signature covers; the bytes signed, the signature base, are derived
+//! from it. The signature itself is in `Signature` (see [`crate::fields`]).
 //!
 //! ```text
 //! Signature-Input: signify=("@method" "@path" "signify-resource" "signify-timestamp");created=1609459200;keyid="DN54…";alg="ed25519"
@@ -16,13 +15,10 @@
 //! "@signature-params: (@method @path signify-resource signify-timestamp);created=1609459200;keyid=DN54…;alg=ed25519"
 //! ```
 //!
-//! # Two grammars, one value
+//! The header quotes components and textual parameters; the base leaves them bare and opens its last
+//! quote before `@signature-params`. Both spellings are protocol-required.
 //!
-//! The header quotes each covered component and textual parameter while the base leaves both bare,
-//! and the base's trailing item opens its quote before `@signature-params`. Both spellings are
-//! protocol-required.
-//!
-//! The header is close to an RFC 8941 dictionary, narrowed so that every header
+//! The header grammar is a narrowed RFC 8941 dictionary, so every header
 //! [`SignatureInputHeader::parse`] accepts has exactly one signature base.
 
 use core::fmt;
@@ -232,8 +228,8 @@ impl fmt::Display for SignatureComponent {
 ///
 /// # Errors
 ///
-/// Returns [`SignatureInputError::Header`] only if the constant names ever stop being valid field
-/// names, which the unit tests assert they do not.
+/// Returns [`SignatureInputError::Header`] only if a constant name is not a valid field name, which
+/// does not happen.
 pub fn default_components() -> Result<Vec<SignatureComponent>, SignatureInputError> {
     Ok(vec![
         SignatureComponent::Method,
@@ -704,9 +700,7 @@ impl SignatureInputBuilder {
                 return Err(SignatureInputError::ParameterOutOfRange { name });
             }
         }
-        // `FieldText` already excludes every byte that would break either grammar except the
-        // backslash, which an RFC 8941 string escapes and the signature base does not — so a value
-        // carrying one would render a header the parser refuses and bytes the peer never signed.
+        // A backslash is escaped in the header but not in the base, so the two would disagree.
         for (name, value) in [
             ("nonce", self.nonce.as_ref()),
             ("keyid", self.key_identifier.as_ref()),
@@ -1040,8 +1034,7 @@ impl<'input> Parser<'input> {
         if !self.eat(b'"') {
             return Err(self.malformed("a quoted string must start with `\"`"));
         }
-        // A backslash escape renders differently in the header and in the base, so the two would
-        // disagree about the bytes signed; it is refused rather than unescaped.
+        // A backslash escape is refused, because the header and the base would render it differently.
         let text = self.take_while(|byte| matches!(byte, 0x20..=0x7e) && byte != b'"' && byte != b'\\');
         if !self.eat(b'"') {
             return Err(self.malformed("a quoted string is unterminated or holds an escape"));
@@ -1660,8 +1653,7 @@ mod tests {
         for text in ["a\"b", "a;alg=forged", "a b", "a,b", "a=b"] {
             assert!(FieldText::new(text).is_err(), "{text:?} was accepted");
         }
-        // The value parses as a quoted string and is then refused as a parameter value, so the
-        // forged `alg` never reaches the signature base.
+        // The quoted value parses but is refused as a parameter value.
         assert!(matches!(
             SignatureInputHeader::parse("signify=(\"@method\");created=1;keyid=\"a;alg=forged\""),
             Err(SignatureInputError::Field { .. })
@@ -1672,7 +1664,7 @@ mod tests {
         ));
     }
 
-    /// Regression: a nonce of one backslash rendered a header that no longer parsed.
+    /// A backslash would render a header that does not parse.
     #[test]
     fn a_parameter_value_may_not_carry_a_backslash() -> Result<(), Box<dyn Error>> {
         assert!(matches!(

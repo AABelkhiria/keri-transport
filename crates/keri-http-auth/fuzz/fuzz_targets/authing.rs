@@ -1,9 +1,8 @@
 #![no_main]
 #![forbid(unsafe_code)]
 
-//! Request authentication runs on whatever a peer sends: the `Signature-Input` parser reads a
-//! remote header, the canonicalizer reads remote header values, and the request target comes from
-//! a caller. Arbitrary bytes drive all four boundaries at once.
+//! Drives the `Signature-Input` parser, request targets, header text and response verification with
+//! arbitrary bytes.
 
 use std::sync::OnceLock;
 
@@ -47,8 +46,7 @@ fuzz_target!(|data: &[u8]| {
     };
     let (head, tail) = split(text, selector);
 
-    // 1. The parser reads a remote header. Nothing may panic, every rejection must be typed, and
-    //    anything accepted must already be canonical and survive reparsing.
+    // 1. Parsing never panics, rejections are typed, and anything accepted is canonical.
     match SignatureInputHeader::parse(text) {
         Ok(header) => {
             assert!(
@@ -100,8 +98,7 @@ fuzz_target!(|data: &[u8]| {
         Err(other) => panic!("unexpected signature input error: {other}"),
     }
 
-    // 2. A request target is caller-supplied. An accepted one may never forge a line in the base:
-    //    the base always has exactly one line per covered component plus the parameter line.
+    // 2. An accepted request target never forges a line in the base.
     if let Ok(target) = RequestTarget::new(head, tail) {
         assert_eq!(target.method(), head, "an accepted method was rewritten");
         assert_eq!(target.path(), tail, "an accepted path was rewritten");
@@ -123,8 +120,7 @@ fuzz_target!(|data: &[u8]| {
         }
     }
 
-    // 3. Header names and values are remote text. Anything accepted is already normalized, so a
-    //    covered value can never carry a line break into the base.
+    // 3. An accepted header value is normalized and carries no line break into the base.
     if let Ok(value) = HeaderValue::new(tail) {
         assert_eq!(value.as_str(), tail.trim_matches([' ', '\t']), "a value was rewritten");
         assert!(!value.as_str().contains(['\n', '\r']), "a value kept a line break");
@@ -135,8 +131,7 @@ fuzz_target!(|data: &[u8]| {
         Err(other) => panic!("unexpected header name error: {other}"),
     }
 
-    // 4. End to end: a fuzzed `Signature-Input` reaches the verifier alongside a real signature.
-    //    Verification must fail cleanly rather than panic, and must never succeed on this input.
+    // 4. A fuzzed `Signature-Input` beside a real signature fails cleanly and never verifies.
     let (Some(verifier), Ok(target)) = (verifier(), RequestTarget::new("GET", "/identifiers/aid1")) else {
         return;
     };

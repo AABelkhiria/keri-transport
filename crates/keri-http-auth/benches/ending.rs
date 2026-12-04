@@ -1,8 +1,5 @@
-//! Microbenchmarks for the `Signature` header format.
-//!
-//! Every authenticated request renders one header, and every authenticated response parses one, so
-//! both sit on the hot path of the whole SDK. The single-marker case is what `authing` actually
-//! sends; the three-signature case is the multi-key shape.
+//! Microbenchmarks for the `Signature` header format: the single-marker shape a request carries and
+//! a three-signature multi-key shape.
 
 use std::hint::black_box;
 

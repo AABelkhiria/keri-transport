@@ -17,8 +17,7 @@ fn fail<T, E: core::fmt::Display>(result: Result<T, E>) -> Result<T, TestCaseErr
     result.map_err(|error| TestCaseError::fail(error.to_string()))
 }
 
-/// One signer, derived once: Argon2id is deliberately expensive, so per-case derivation would
-/// dominate the run. The temporary profile is a cheap parameter set.
+/// One signer, derived once with the cheap temporary Argon2 profile.
 fn signer() -> Option<&'static RequestSigner> {
     static SIGNER: OnceLock<Option<RequestSigner>> = OnceLock::new();
     SIGNER
@@ -134,7 +133,7 @@ proptest! {
                 _ => builder.algorithm(text),
             };
         }
-        // A backslash is refused at build time, which is its own regression test.
+        // A backslash is refused at build time.
         let Ok(input) = builder.build() else { return Ok(()) };
         let header = fail(SignatureInputHeader::new(vec![input]))?;
         let rendered = fail(header.to_header_value())?;
@@ -143,8 +142,7 @@ proptest! {
         prop_assert_eq!(fail(parsed.to_header_value())?, rendered);
     }
 
-    /// The base has exactly one line per covered component plus the parameter line, whatever the
-    /// method, path, and header values are. Nothing a caller supplies can forge a line.
+    /// The base has one line per covered component plus the parameter line, so no input forges a line.
     #[test]
     fn a_signature_base_has_one_line_per_component(
         method in method_strategy(),
@@ -203,8 +201,7 @@ proptest! {
         prop_assert_eq!(verified.label(), input.label());
     }
 
-    /// Changing the method, the path, or any covered header breaks verification; the failure is
-    /// either a signature mismatch or the named missing header, never a silent success.
+    /// Changing the method, the path or a covered header value always fails verification.
     #[test]
     fn any_change_to_the_covered_message_breaks_verification(
         path in "/[a-z0-9/_-]{0,20}",
@@ -342,8 +339,7 @@ proptest! {
         prop_assert_eq!(fail(SignatureComponent::new(component.as_str()))?, component);
     }
 
-    /// Every accepted request target is written into the base verbatim, and every rejected one
-    /// carries a character that would have changed the base's shape.
+    /// A request target is accepted exactly when it cannot change the base's shape, and is kept verbatim.
     #[test]
     fn request_targets_are_accepted_exactly_when_they_are_unambiguous(
         method in method_strategy(),
@@ -364,8 +360,7 @@ proptest! {
     }
 }
 
-/// Regression: an input whose parameters are correct but reordered would render to different bytes
-/// than it parsed from, so the accepted order is fixed and the reordered form is refused.
+/// Reordered parameters would not re-render to the same bytes, so they are refused.
 #[test]
 fn reordered_parameters_are_refused_rather_than_renormalized() {
     assert!(matches!(
@@ -374,7 +369,7 @@ fn reordered_parameters_are_refused_rather_than_renormalized() {
     ));
 }
 
-/// Regression: the covered list must be non-empty, so a base always binds at least one thing.
+/// The covered list must be non-empty, so a base always binds something.
 #[test]
 fn a_base_always_binds_something() {
     let input: Result<SignatureInput, _> = SignatureInputBuilder::new(InputLabel::signify(), Vec::new(), 1).build();

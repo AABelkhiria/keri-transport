@@ -70,8 +70,7 @@ fn indexed_signage(tags: &[Option<String>]) -> Result<Option<Signage>, TestCaseE
 }
 
 proptest! {
-    /// Whatever the builder produces survives a render/parse round trip unchanged, and rendering
-    /// the parsed value reproduces the same bytes.
+    /// Every built header survives a render and parse round trip byte for byte.
     #[test]
     fn every_built_header_round_trips(
         tags in proptest::collection::vec(proptest::option::of(tag_strategy()), 1..4),
@@ -123,8 +122,7 @@ proptest! {
         prop_assert_eq!(parsed, header);
     }
 
-    /// Whitespace around the separators is normalization, not corruption: it never changes the
-    /// value parsed.
+    /// Whitespace around the separators never changes the parsed value.
     #[test]
     fn whitespace_around_separators_never_changes_the_value(
         pad_comma in 0_usize..3,
@@ -145,8 +143,7 @@ proptest! {
         prop_assert_eq!(fail(padded.to_header_value())?, canonical);
     }
 
-    /// No accepted tag can add, remove, or rename a field: the rendered header always has exactly
-    /// one item per parameter plus one per marker. This is the property the reference violates.
+    /// No accepted tag can add, remove or rename a field.
     #[test]
     fn an_accepted_tag_cannot_forge_a_field(tag in "[ -~]{1,24}") {
         let signature = fail(IndexedSignature::from_qb64(SIGERS[0]))?;
@@ -204,14 +201,13 @@ proptest! {
         prop_assert_eq!(accepted, usable, "{:?}", text);
     }
 
-    /// Hostile header text is refused with a typed error, never a panic, and anything accepted is
-    /// already canonical.
+    /// Hostile header text yields a typed error or an already canonical value.
     #[test]
     fn hostile_headers_are_typed_errors(value in "[ -~]{0,80}") {
         match SignatureHeader::parse(&value) {
             Ok(header) => {
                 let rendered = fail(header.to_header_value())?;
-                // Re-parsing the rendered form is stable, which is what a verifier depends on.
+                // Re-parsing the rendered form is stable.
                 prop_assert_eq!(fail(SignatureHeader::parse(&rendered))?, header);
                 prop_assert!(!rendered.contains(' '));
             }

@@ -6,8 +6,8 @@
 - Generated: 2026-08-19
 - Sources: `src/keri/core/httping.ts`, `src/keri/core/authing.ts`, `test/core/httping.test.ts`,
   `test/core/authing.test.ts`
-- Binary fields: none. Every value is header text or a signature base, which is UTF-8; the
-  signature material is qualified Base64.
+- Binary fields: none. Values are header text or UTF-8 signature bases; signatures are qualified
+  Base64.
 
 Generate and verify from the repository root:
 
@@ -17,94 +17,64 @@ node tools/reference-vectors/authing.mjs --write   # regenerate
 node tools/reference-vectors/authing.mjs --check   # verify determinism
 ```
 
-## How the signature base is captured
+## Capture and determinism
 
-`siginput` and `Authenticater.verify` never return the bytes they sign or check — the base is a
-local variable in both. The generator therefore injects a **recording** signer and a **recording**
-verifier: each is a thin object that captures the bytes it is handed and then delegates to the real
-key. Every `signature_base` in this fixture is consequently the reference's own output, so the Rust
-tests compare canonicalization directly rather than inferring it from a matching signature.
+signify-ts never returns the bytes it signs or checks, so the generator wraps the signer and
+verifier to record them. Every `signature_base` is therefore the reference's own output.
 
-## Determinism
+The global `Date` is frozen at `2021-01-01T00:00:00.000Z`, the instant the upstream tests use, so
+`created` is `1609459200`. The `clock` block records both.
 
-`siginput` reads the wall clock through `nowUTC()`, which is `new Date()`. The pinned unit tests
-freeze it with `vitest.spyOn(utilApi, 'nowUTC')`; this generator freezes the global `Date` to the
-same instant, `2021-01-01T00:00:00.000Z`, so `created` is the `1609459200` those tests assert. The
-`clock` block records both.
+## Signature material
 
-## Provenance of the signature material
-
-`signer` records what both pinned tests use: the raw 16-byte salt `0123456789abcdef` and
-`salter.signer()`'s defaults — an Ed25519 seed, transferable, an empty derivation path, the low
-tier, and the production Argon2 profile. The Rust test re-derives that signer from the salt and
-asserts it obtains the same verification key before it builds a single header, so the vectors are
-proven end to end rather than copied. No secret is stored: the salt is the tests' own public
-constant.
+`signer` is `salter.signer()` with its defaults over the public test salt `0123456789abcdef`:
+Ed25519, transferable, empty path, low tier, production Argon2 profile. The Rust test re-derives it
+and checks the verification key before using any vector. No secret is stored.
 
 ## Contents
 
-`siginput_cases` records seven `siginput` calls with their inputs, the exact base signed, the exact
-`Signature-Input` emitted, the resulting signature, and the reference's own re-parse of those bytes:
+`siginput_cases` records seven `siginput` calls with their inputs, the base signed, the
+`Signature-Input` emitted, the signature, and the reference's re-parse:
 
-- `httping_unit_test` — the pinned `test/core/httping.test.ts` case, whose asserted signature
-  `0BAJWoDv…` the Rust test reproduces. Its covered list is mixed-case, which the base keeps
-  verbatim.
-- `derived_components_only` — only `@method` and `@path`.
-- `header_components_only` — no derived component at all.
-- `every_parameter` — all six parameters, pinning their order in both the header and the base.
-- `no_parameters` — only the mandatory `created`.
-- `percent_encoded_path` — a path carrying percent escapes, written verbatim.
-- `latin1_header_value` — a covered value outside ASCII. An HTTP field value is a `ByteString`, so
-  the reference's own collection refuses anything above Latin-1 outright; a Latin-1 value is
-  accepted and then UTF-8 encoded into the signed bytes.
+- `httping_unit_test`: the upstream `httping.test.ts` case (signature `0BAJWoDv…`), with a
+  mixed-case covered list that the base keeps verbatim.
+- `derived_components_only`: only `@method` and `@path`.
+- `header_components_only`: no derived component.
+- `every_parameter`: all six parameters, pinning their order.
+- `no_parameters`: only `created`.
+- `percent_encoded_path`: a path with percent escapes, written verbatim.
+- `latin1_header_value`: a Latin-1 value, UTF-8 encoded into the base; anything above Latin-1 is
+  refused by the reference.
 
-`authenticator_sign_cases` records two `Authenticater.sign` calls, including the pinned
-`test/core/authing.test.ts` case whose asserted `Signature-Input` and `Signature`
-(`0BChvN_BW…`) the Rust test reproduces byte for byte.
+`authenticator_sign_cases` records two `Authenticater.sign` calls, including the upstream
+`authing.test.ts` case (signature `0BChvN_BW…`), which Rust reproduces byte for byte.
 
-`authenticator_verify_cases` records three `Authenticater.verify` calls against the pinned
-response: the one that verifies, and the same response checked against a different path and a
-different method. Each records the base the reference reconstructed, which the Rust test rebuilds.
+`authenticator_verify_cases` records three `Authenticater.verify` calls: the valid response, and the
+same response checked against another path and another method, each with its reconstructed base.
 
-`desiginput_cases` records three parses, including the pinned unit test's, and
-`two_entry_dictionary` pins the exact spelling the reference's serializer gives a two-member
-dictionary — a comma and a space.
+`desiginput_cases` records three parses. `two_entry_dictionary` pins the member separator, a comma
+and a space.
 
-## Reference behavior recorded as safe Rust divergences
+## Reference behaviour Rust refuses or changes
 
-- **`created` comes from the system clock.** A message and its signature depend on when they were
-  built. In Rust `created` is a required parameter, so a protocol crate never reads the clock.
-- **An absent covered header is dropped.** On the signing side it disappears from the base *and*
-  from the covered list, so a caller silently gets a weaker signature than it asked for; on the
-  verifying side the field stays listed while only its item disappears, so the reconstructed base
-  matches no signer. Rust returns `MissingCoveredHeader`.
-- **An unknown derived component covers nothing.** Only `@method` and `@path` are implemented, so a
-  covered list naming `@authority` advertises coverage the signature does not provide. Rust's
-  `SignatureComponent` has exactly three variants.
-- **A parameter is escaped in the header but not in the base.** `serializeDictionary` escapes `"`
-  and `\`; the base interpolates the raw text. The fixture records `keyid=a"b\c` in the base
-  against `keyid="a\"b\\c"` in the header — the two disagree about the key identifier.
-- **A parameter containing a semicolon forges a parameter.** The base joins parameters with `;`, so
-  the recorded `keyid="a;alg=forged"` produces a base carrying two `alg` parameters.
-- **A path containing a newline forges a line.** The base joins items with `\n` and the path is
-  interpolated unvalidated; the recorded base gains a whole forged `"@method": DELETE` line that
-  the header does not show. `RequestTarget` validates both method and path.
-- **An empty covered list is accepted**, binding neither method, path, nor any header.
-- **Field names keep their case** in the covered list and the base while header lookup ignores it.
-  keripy lower-cases the name instead, so a mixed-case covered list does not interoperate between
-  the two implementations; Rust follows signify-ts and `default_components()` uses the lower-case
-  spellings `Authenticater.DefaultFields` already uses.
-- **Duplicate headers are joined** with `", "` by the browser collection, silently changing the
-  base. `Headers` refuses a repeated name.
-- **`desiginput` requires `created`** and **rejects a malformed dictionary** — the two
-  reference-rejected vectors, recorded with the reference's own thrown error.
-- **A duplicate label replaces the earlier input**, since a dictionary keeps only the last member
-  with a given key. Rust returns `DuplicateLabel`.
-- **`verify` hardcodes the `signify` label**, so a correctly signed message under any other label
-  is reported unverified rather than checked. The label is a constructor parameter in Rust.
-- **`verify` reads only the first signage**, so a signature carried in a later one is invisible.
-  Rust searches every signage and requires exactly one match.
-- **`verify` returns `false` for a missing header and throws for a bad signature**, so a caller has
-  two failure shapes for one question. Rust returns a distinct error variant per failure.
+- `created` is read from the clock; in Rust it is a parameter.
+- An absent covered header is silently dropped. Rust returns `MissingCoveredHeader`.
+- Unknown derived components such as `@authority` cover nothing. Rust signs and strictly parses only
+  `@method` and `@path`.
+- A parameter is escaped in the header but not in the base (`keyid=a"b\c` against
+  `keyid="a\"b\\c"`). Rust refuses such values.
+- A semicolon in a parameter forges a parameter (`keyid="a;alg=forged"`).
+- A newline in a path forges a base line (`"@method": DELETE`). `RequestTarget` validates method
+  and path.
+- An empty covered list is accepted and binds nothing.
+- Field names keep their case in the covered list and base. keripy lower-cases them, so mixed case
+  does not interoperate; `default_components()` uses lower case.
+- Duplicate headers are joined with `", "`. `Headers` refuses a repeated name.
+- `desiginput` requires `created` and rejects a malformed dictionary; both rejections are recorded.
+- A duplicate label replaces the earlier input. Rust returns `DuplicateLabel`.
+- `verify` hardcodes the `signify` label. In Rust the label is a constructor parameter.
+- `verify` reads only the first signage. Rust searches every signage and requires exactly one match.
+- `verify` returns `false` for a missing header but throws for a bad signature. Rust returns a
+  distinct error per failure.
 
-Rust tests consume the checked-in fixture and require neither Node nor network access.
+The tests read the checked-in fixture and need neither Node nor the network.

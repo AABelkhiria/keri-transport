@@ -16,8 +16,7 @@ fuzz_target!(|data: &[u8]| {
         return;
     };
 
-    // 1. The parser runs on whatever a peer sends. Nothing may panic, every rejection must be a
-    //    typed error, and anything accepted must already be canonical.
+    // 1. Parsing never panics, rejections are typed, and anything accepted is canonical.
     match SignatureHeader::parse(text) {
         Ok(header) => {
             assert!(text.len() <= MAX_HEADER_BYTES, "an oversized header was accepted");
@@ -28,8 +27,7 @@ fuzz_target!(|data: &[u8]| {
                         Ok(reparsed) => assert_eq!(reparsed, header, "a header did not survive reparsing"),
                         Err(error) => panic!("a rendered header failed to parse: {error}"),
                     }
-                    // Every signage carries at least one marker and one `indexed` flag, so the
-                    // rendered form always has at least one delimiter per signage.
+                    // Every signage carries at least one marker.
                     for signage in header.signages() {
                         assert!(!signage.markers().is_empty(), "an empty signage was accepted");
                     }
@@ -58,8 +56,7 @@ fuzz_target!(|data: &[u8]| {
         Err(error) => panic!("unexpected parse failure: {error}"),
     }
 
-    // 2. Tags come from callers and are an injection vector: whatever this module
-    //    accepts must render a header with exactly one marker and no forged parameters.
+    // 2. An accepted tag renders exactly one marker and forges no parameter.
     match FieldText::new(text) {
         Ok(tag) => {
             assert!(!text.is_empty() && text.len() <= MAX_FIELD_TEXT_BYTES);

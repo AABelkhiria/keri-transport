@@ -13,12 +13,9 @@ use keri_http::header::{HeaderError, HeaderValue};
 /// The exact width of the rendered value, `1970-01-01T00:00:00.000000+00:00`.
 pub const TIMESTAMP_WIDTH: usize = 32;
 
-/// The earliest year this renders, and the latest.
-///
-/// Four digits is what the format has room for, so a time outside this range cannot be written at
-/// all rather than being written wrongly.
+/// The earliest year this renders; the format has four year digits.
 pub const MIN_YEAR: i64 = 1;
-/// See [`MIN_YEAR`].
+/// The latest year this renders.
 pub const MAX_YEAR: i64 = 9_999;
 
 /// A `Signify-Timestamp` value.
@@ -112,8 +109,8 @@ impl SignifyTimestamp {
     ///
     /// # Errors
     ///
-    /// Returns [`HeaderError`] only if the rendered value ever stops being a usable field value,
-    /// which its fixed alphabet makes unreachable; the unit tests assert it.
+    /// Returns [`HeaderError`] only if the value is not a usable field value, which its fixed
+    /// alphabet rules out.
     pub fn to_header_value(&self) -> Result<HeaderValue, HeaderError> {
         HeaderValue::new(&self.text)
     }
@@ -127,8 +124,7 @@ impl fmt::Display for SignifyTimestamp {
 
 /// Returns the proleptic Gregorian date for a count of days since 1970-01-01.
 ///
-/// Howard Hinnant's `civil_from_days`, the inverse of his `days_from_civil`. Exact integer
-/// arithmetic with no floating point and no lookup table.
+/// Howard Hinnant's `civil_from_days` algorithm.
 fn civil_from_days(days: i64) -> Option<(i64, i64, i64)> {
     let shifted = days.checked_add(719_468)?;
     let era = shifted.div_euclid(146_097);

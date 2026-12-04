@@ -227,8 +227,7 @@ fn rebuild(case: &SignageCase) -> Result<Signage, Box<dyn Error>> {
                 .iter()
                 .map(|marker| {
                     let signature = UnindexedSignature::from_qb64(&marker.value)?;
-                    // The reference tags an unnamed marker with its own key, so the marker has to
-                    // carry one; the fixture records which key that is.
+                    // An unnamed marker is tagged with its key, which the fixture records.
                     let Some(tag) = &marker.tag else {
                         let key = marker
                             .verification_key
@@ -290,8 +289,7 @@ fn fixture_metadata_matches_the_pinned_reference() -> Result<(), Box<dyn Error>>
     Ok(())
 }
 
-/// The whole chain: the same salt derives the same keys, which sign the same text, producing the
-/// exact signature material the reference's headers carry.
+/// The salt derives the reference's keys, which reproduce its signatures.
 #[test]
 fn the_recorded_signatures_are_reproduced_from_their_salt() -> Result<(), Box<dyn Error>> {
     let fixture = fixture()?;
@@ -345,7 +343,7 @@ fn every_reference_header_is_reproduced_byte_for_byte() -> Result<(), Box<dyn Er
             case.name
         );
 
-        // The same bytes parse back into the same value, so the round trip is closed in Rust.
+        // The same bytes parse back into the same value.
         let parsed = SignatureHeader::parse(&case.header)?;
         assert_eq!(parsed, header, "case {} did not survive parsing", case.name);
         assert_eq!(parsed.to_header_value()?, case.header, "case {}", case.name);
@@ -357,8 +355,7 @@ fn every_reference_header_is_reproduced_byte_for_byte() -> Result<(), Box<dyn Er
             assert_eq!(recorded.signer.as_deref(), signage.signer(), "case {}", case.name);
             assert_eq!(recorded.ordinal.as_deref(), signage.ordinal(), "case {}", case.name);
             assert_eq!(recorded.digest.as_deref(), signage.digest(), "case {}", case.name);
-            // The reference defaults an absent `kind` to CESR on parse; Rust keeps the field
-            // absent so the header re-renders unchanged.
+            // The reference reads an absent `kind` as CESR; Rust keeps it absent.
             let expected_kind = signage.kind().or(Some("CESR"));
             assert_eq!(recorded.kind.as_deref(), expected_kind, "case {}", case.name);
             assert_eq!(
@@ -379,8 +376,7 @@ fn header_injection_through_tags_and_values_is_refused() -> Result<(), Box<dyn E
 
     // 1. A tag carrying the delimiters produces a header with a forged extra field.
     let tag = &quirks.a_tag_forges_header_fields;
-    // The tag's own quotes close the field early, so the header carries `b="c="…` as an extra
-    // item that a parser reads as real.
+    // The tag's quotes close the field early, leaving an extra `b="c="…` item.
     assert!(tag.header.contains(r#"a";b="c="#));
     assert_ne!(tag.note, "");
     assert_eq!(tag.rust_error_category, "InvalidFieldText");
@@ -581,8 +577,7 @@ fn reference_marker_quirks_are_pinned_and_safely_diverged() -> Result<(), Box<dy
 
 #[test]
 fn the_authing_header_is_the_shape_a_request_carries() -> Result<(), Box<dyn Error>> {
-    // `core/authing.ts` signs every request and attaches exactly this: one named, unindexed
-    // marker. It is called out separately because it is the only shape the client ever emits.
+    // `core/authing.ts` attaches exactly one named unindexed marker to every request.
     let fixture = fixture()?;
     let case = fixture
         .cases
