@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
-members = ["crates/keri-http", "crates/keri-http-auth"]
-exclude = ["crates/keri-http/fuzz", "crates/keri-http-auth/fuzz"]
+members = ["crates/keri-http", "crates/keri-http-auth", "crates/keri-http-client"]
+exclude = ["crates/keri-http/fuzz", "crates/keri-http-auth/fuzz", "crates/keri-http-client/fuzz"]
 
 [workspace.package]
 edition = "2024"
@@ -12,10 +12,12 @@ repository = "https://github.com/AABelkhiria/keri-transport"
 [workspace.dependencies]
 keri-cesr = { version = "0.1.0", features = ["crypto"] }
 keri-http = { version = "0.1.0", path = "crates/keri-http" }
+keri-http-client = { version = "0.1.0", path = "crates/keri-http-client" }
 
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
 proptest = { version = "1.11.0", default-features = false, features = ["std"] }
 serde = { version = "1.0.228", default-features = false }
+tokio = { version = "1.53.1", default-features = false }
 serde_json = { version = "1.0.151", default-features = false, features = ["std"] }
 
 [workspace.lints.rust]

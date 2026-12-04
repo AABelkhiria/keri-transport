@@ -1,3 +1,4 @@
 # `windows-sys` 0.52 and 0.61 coexist: ring, under rustls, still pins 0.52 while tokio, mio and
 # socket2 use 0.61. Both are built only for Windows targets.
-allowed-duplicate-crates = ["windows-sys"]
+# `getrandom` 0.2 and 0.3 coexist: ring still uses 0.2 while keri-http-client uses 0.3.
+allowed-duplicate-crates = ["getrandom", "windows-sys"]

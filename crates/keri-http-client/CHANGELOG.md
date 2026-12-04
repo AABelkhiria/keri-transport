@@ -1,0 +1,18 @@
+# Changelog
+
+> Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+> and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0]
+
+### Added
+
+- `Transport`: `execute` for a whole response, `open` for a streamed one.
+- `HttpTransport`, over hyper and rustls, with deadlines and bounded response bodies.
+- `ResponseStream` and `BodyStream`, for streamed bodies.
+- `ScriptedTransport` and `ScriptedStream`, for tests.
+- `retry`: `RetryingTransport` and `RetryPolicy`, with backoff, jitter and `Retry-After`.
+- `RequestOrigin`, a request's method and path without its query.
+- `cesr::post_stream`, which sends a CESR stream as one `POST` per message.
+- `events::EventStream`, which reads a streamed response as server-sent events.
+- `TransportError`.
