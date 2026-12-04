@@ -14,7 +14,7 @@ exclude = ["tools/"]
 
 [dependencies]
 keri-cesr.workspace = true
-keri-http = "0.1.0"
+keri-http.workspace = true
 
 [dev-dependencies]
 criterion.workspace = true

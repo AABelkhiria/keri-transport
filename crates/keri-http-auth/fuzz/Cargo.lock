@@ -387,10 +387,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "keri-http"
+version = "0.1.0"
+
+[[package]]
 name = "keri-http-auth"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "keri-cesr",
+ "keri-http",
 ]
 
 [[package]]
@@ -398,6 +403,7 @@ name = "keri-http-auth-fuzz"
 version = "0.0.0"
 dependencies = [
  "keri-cesr",
+ "keri-http",
  "keri-http-auth",
  "libfuzzer-sys",
 ]

@@ -523,11 +523,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "keri-http"
+version = "0.1.0"
+dependencies = [
+ "criterion",
+ "proptest",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "keri-http-auth"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "criterion",
  "keri-cesr",
+ "keri-http",
  "proptest",
  "serde",
  "serde_json",
