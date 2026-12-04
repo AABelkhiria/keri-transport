@@ -1,0 +1,3598 @@
+{
+  "schema_version": 1,
+  "upstream": "https://github.com/WebOfTrust/keripy.git",
+  "reference_sha": "4ce4cc79e06653f77342be1bf604086b89b1f090",
+  "reference_version": "1.3.6",
+  "generated_on": "2026-12-03",
+  "sources": [
+    "src/keri/app/oobiing.py",
+    "src/keri/end/ending.py",
+    "src/keri/db/basing.py"
+  ],
+  "retry_delay_seconds": 30,
+  "max_retries": 3,
+  "scenarios": [
+    {
+      "name": "role_resolved",
+      "note": "A role OOBI answered with a KEL and its AID.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "role_resolved_with_alias",
+      "note": "A role OOBI queued with an alias.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "role_resolved_with_name",
+      "note": "A role OOBI whose URL suggests an alias.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "role_name_percent_encoded",
+      "note": "A suggested alias with spaces and percent-encoding.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice+B%C3%B6b%20%25&name=Carol",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice+B%C3%B6b%20%25&name=Carol",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice+B%C3%B6b%20%25&name=Carol": {
+                "oobialias": "Alice Böb %",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice+B%C3%B6b%20%25&name=Carol"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice Böb %",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice+B%C3%B6b%20%25&name=Carol"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "role_alias_over_name",
+      "note": "A queued alias wins over the suggested one.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Bob",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Bob",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Bob": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Bob"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Bob"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "role_uppercase_path",
+      "note": "The OOBI path in capitals.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/OOBI/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/OOBI/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness?name=Alice",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/OOBI/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness?name=Alice": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/OOBI/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness?name=Alice"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/OOBI/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness?name=Alice"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "role_aid_header_differs",
+      "note": "The KERI-AID header names another identifier than the URL.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EMs1dBWt-GyNCDu8qtnyKVBImMr9veafgHvWB1AY-EgI",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EMs1dBWt-GyNCDu8qtnyKVBImMr9veafgHvWB1AY-EgI",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EMs1dBWt-GyNCDu8qtnyKVBImMr9veafgHvWB1AY-EgI",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "role_aid_header_empty",
+      "note": "An empty KERI-AID header.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "blind_resolved",
+      "note": "A blind OOBI answered with a KEL and its AID.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi?name=Alice",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi?name=Alice": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi?name=Alice"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi?name=Alice"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "blind_without_aid",
+      "note": "A blind OOBI answered without a KERI-AID header: no contact.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi?name=Alice",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi?name=Alice": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi?name=Alice"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "blind_uppercase_path",
+      "note": "The blind path in capitals matches no OOBI form: keripy leaves it queued.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/OOBI",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/OOBI": {
+                "oobialias": null,
+                "said": null,
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "well_known_resolved",
+      "note": "A well-known OOBI.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/.well-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/.well-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5?name=Alice",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/.well-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5?name=Alice": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/.well-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5?name=Alice"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/.well-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5?name=Alice"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "well_known_dot_wildcard",
+      "note": "keripy's well-known pattern leaves its dot unescaped, so any character matches there.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/xwell-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/xwell-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/xwell-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/xwell-known/keri/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "not_found_then_resolved",
+      "note": "Not found, asked for again after the retry delay, then resolved.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 404,
+              "content_type": "text/plain",
+              "aid": null,
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:31.000000+00:00",
+          "queued": [],
+          "responses": [],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:31.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 1
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:31.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:31.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 1
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "not_found_until_retries_exhausted",
+      "note": "Not found every time: keripy drops it after the last retry.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 404,
+              "content_type": "text/plain",
+              "aid": null,
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:31.000000+00:00",
+          "queued": [],
+          "responses": [],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:31.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 1
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:01:02.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 404,
+              "content_type": "text/plain",
+              "aid": null,
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:01:02.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 2
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:01:33.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 404,
+              "content_type": "text/plain",
+              "aid": null,
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:01:33.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 3
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:02:04.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 404,
+              "content_type": "text/plain",
+              "aid": null,
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "unreachable",
+      "note": "No response ever arrives: keripy keeps it requested.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "unreachable": true
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:31.000000+00:00",
+          "queued": [],
+          "responses": [],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "server_error",
+      "note": "Status 500.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 500,
+              "content_type": "text/plain",
+              "aid": null,
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "unknown_content_type",
+      "note": "Status 200 with a content type that is not an OOBI's.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "text/plain",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "missing_content_type",
+      "note": "Status 200 with no Content-Type: keripy raises and leaves it requested.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": null,
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": "KeyError: 'Content-Type'",
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "json_cesr_with_parameter",
+      "note": "The CESR content type with a parameter is read as JSON: keripy raises on the KEL.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr; charset=utf-8",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": "DeserializeError: Error deserializing JSON: {\"v\":\"KERI10JSON00012b_\",\"t\":\"icp\",\"d\":\"EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5\",\"i\":\"EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5\",\"s\":\"0\",\"kt\":\"1\",\"k\":[\"DIqI4910CfGV_VLbLTy6XXLKZwm_HZQSG_N0iAG0D29c\"],\"nt\":\"1\",\"n\":[\"EHQEteSlbY8drT6QN0MNFGqlQlvWeCrI1evK9L7T0akI\"],\"bt\":\"0\",\"b\":[],\"c\":[],\"a\":[]}-AABAAA6plmdP0yQP4RM0A-1FBuIsRhu4HB2d-nuLddb0qX57dL8_xO2pOBeCOslTAGv3p5a3TmBHGNOSqYi0X4tuA4M Extra data: line 1 column 300 (char 299)",
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "cesr_not_parseable",
+      "note": "A body that is not CESR: keripy's parser drops it and the OOBI resolves.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "58595a206973206e6f742063657372"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice"
+            }
+          ],
+          "parsed_hex": [
+            "58595a206973206e6f742063657372"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja?name=Alice"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "cesr_truncated",
+      "note": "A truncated KEL: keripy's parser waits for the rest for ever.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969"
+            }
+          ],
+          "error": "ParserStalled: keripy's parser never returns: it waits for more of the stream",
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969"
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "cesr_plain_json",
+      "note": "JSON with no KERI version: keripy's parser waits for more for ever.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2261223a317d"
+            }
+          ],
+          "error": "ParserStalled: keripy's parser never returns: it waits for more of the stream",
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [
+            "7b2261223a317d"
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "cesr_empty",
+      "note": "An empty CESR body.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            ""
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "schema_resolved",
+      "note": "A data OOBI answered with the schema it names.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a226669727374222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d",
+          "valid": true,
+          "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+              "status": 200,
+              "content_type": "application/schema+json",
+              "aid": null,
+              "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a226669727374222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl": {
+                "oobialias": null,
+                "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": [
+            "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "schema_said_mismatch",
+      "note": "A data OOBI answered with another valid schema.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b22246964223a22454c3276653544736a4b43324f5f79762d704966506e6c385172686154716761704332445937314472534b62222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a227365636f6e64222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d",
+          "valid": true,
+          "said": "EL2ve5DsjKC2O_yv-pIfPnl8QrhaTqgapC2DY71DrSKb"
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+              "status": 200,
+              "content_type": "application/schema+json",
+              "aid": null,
+              "body_hex": "7b22246964223a22454c3276653544736a4b43324f5f79762d704966506e6c385172686154716761704332445937314472534b62222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a227365636f6e64222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl": {
+                "oobialias": null,
+                "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "schema_tampered",
+      "note": "A schema whose $id is not its SAID.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a227468697264222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+              "status": 200,
+              "content_type": "application/schema+json",
+              "aid": null,
+              "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a227468697264222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl": {
+                "oobialias": null,
+                "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "schema_not_a_schema",
+      "note": "A schema OOBI answered with JSON that is not a schema.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2261223a317d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+              "status": 200,
+              "content_type": "application/schema+json",
+              "aid": null,
+              "body_hex": "7b2261223a317d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl": {
+                "oobialias": null,
+                "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "schema_as_json",
+      "note": "The schema served as application/json: keripy resolves it without a cue.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a226669727374222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d",
+          "valid": true,
+          "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a226669727374222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl": {
+                "oobialias": null,
+                "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": [
+            "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "schema_mismatch_as_json",
+      "note": "Another schema served as application/json: failed without a cue.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b22246964223a22454c3276653544736a4b43324f5f79762d704966506e6c385172686154716761704332445937314472534b62222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a227365636f6e64222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d",
+          "valid": true,
+          "said": "EL2ve5DsjKC2O_yv-pIfPnl8QrhaTqgapC2DY71DrSKb"
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b22246964223a22454c3276653544736a4b43324f5f79762d704966506e6c385172686154716761704332445937314472534b62222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a227365636f6e64222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl": {
+                "oobialias": null,
+                "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "schema_on_role_oobi",
+      "note": "A schema served to a role OOBI as application/json: failed without a cue.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a226669727374222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d",
+          "valid": true,
+          "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a226669727374222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "schema_name_ignored",
+      "note": "A data OOBI's name parameter is not an alias.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl?name=Alice",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a226669727374222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d",
+          "valid": true,
+          "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl?name=Alice",
+              "status": 200,
+              "content_type": "application/schema+json",
+              "aid": null,
+              "body_hex": "7b22246964223a22454c745667647059596e32336e69436a4e6f547734746a682d2d3663446e44762d6b563077716b56534d446c222c2224736368656d61223a22687474703a2f2f6a736f6e2d736368656d612e6f72672f64726166742d30372f736368656d6123222c227469746c65223a226669727374222c2274797065223a226f626a656374222c2270726f70657274696573223a7b2261223a7b2274797065223a22737472696e67227d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl?name=Alice": {
+                "oobialias": null,
+                "said": "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl",
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl?name=Alice"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": [
+            "ELtVgdpYYn23niCjNoTw4tjh--6cDnDv-kV0wqkVSMDl"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "multi_witness_resolved",
+      "note": "A multi-OOBI for witnesses whose OOBIs both resolve.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a22454278636c763769556534667859526a636f714b7159547a356f486f76416a515f416874613464586d6c744b222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a22454278636c763769556534667859526a636f714b7159547a356f486f76416a515f416874613464586d6c744b222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": null,
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            },
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+            },
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d",
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+            },
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "multi_controller_resolved",
+      "note": "A multi-OOBI for controllers whose OOBIs both resolve.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303164375f222c2274223a22727079222c2264223a2245485f7145726d47743654392d7169705a7a70317853327431664e4e676f4a59546a3655734d77457076376b222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f636f6e74726f6c6c6572222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303164375f222c2274223a22727079222c2264223a2245485f7145726d47743654392d7169705a7a70317853327431664e4e676f4a59546a3655734d77457076376b222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f636f6e74726f6c6c6572222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": null,
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            },
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+            },
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d",
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+            },
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "multi_child_fails",
+      "note": "A multi-OOBI one of whose OOBIs fails.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a22454278636c763769556534667859526a636f714b7159547a356f486f76416a515f416874613464586d6c744b222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a22454278636c763769556534667859526a636f714b7159547a356f486f76416a515f416874613464586d6c744b222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": null,
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            },
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K",
+              "status": 500,
+              "content_type": "text/plain",
+              "aid": null,
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+                ],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BFEcNKGiy1Id8WuyRrjejnmXziNcfnayKj11A6JIGd2K"
+            },
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "multi_aid_mismatch",
+      "note": "A multi-OOBI for another identifier: keripy leaves it requested.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a2245484141587737527649524d39666d4348754d7a4177545936425146434a6f5042753358723669774e67364e222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d7331644257742d47794e4344753871746e794b5642496d4d72397665616667487657423141592d456749222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a2245484141587737527649524d39666d4348754d7a4177545936425146434a6f5042753358723669774e67364e222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d7331644257742d47794e4344753871746e794b5642496d4d72397665616667487657423141592d456749222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": null,
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "multi_other_route",
+      "note": "A reply on another route.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a224548464a71677544626f4f524e6356384e4d5265514f3847635362303668714a7248794f745f44546b784376222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f6d61696c626f78222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a224548464a71677544626f4f524e6356384e4d5265514f3847635362303668714a7248794f745f44546b784376222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f6d61696c626f78222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "multi_empty_urls",
+      "note": "A multi-OOBI listing nothing: keripy resolves it and keeps it in moobi.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303064375f222c2274223a22727079222c2264223a22454b395745674b58493876553362465f555a734e434a5a49476a763776653242663354566e4b4e5f72463047222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b5d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303064375f222c2274223a22727079222c2264223a22454b395745674b58493876553362465f555a734e434a5a49476a763776653242663354566e4b4e5f72463047222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b5d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": [],
+                "retries": 0
+              }
+            },
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": null,
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": [],
+                "retries": 0
+              }
+            },
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "multi_lists_itself",
+      "note": "A multi-OOBI that lists itself: keripy asks for it again.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303132385f222c2274223a22727079222c2264223a2245436b343157615841463573726c326179716b754d35337557573549676e413964596f377751734746446259222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e657373225d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132385f222c2274223a22727079222c2264223a2245436b343157615841463573726c326179716b754d35337557573549676e413964596f377751734746446259222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e657373225d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+                ],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": null,
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132385f222c2274223a22727079222c2264223a2245436b343157615841463573726c326179716b754d35337557573549676e413964596f377751734746446259222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e657373225d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": [
+                  "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+                ],
+                "retries": 0
+              }
+            }
+          },
+          "cues": [
+            {
+              "kin": null,
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "multi_on_blind_oobi",
+      "note": "A multi-OOBI on a blind OOBI has no identifier to match.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi",
+          "alias": "Alice",
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a22454278636c763769556534667859526a636f714b7159547a356f486f76416a515f416874613464586d6c744b222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303164345f222c2274223a22727079222c2264223a22454278636c763769556534667859526a636f714b7159547a356f486f76416a515f416874613464586d6c744b222c226474223a22323032362d31322d30335430303a30303a30302e3030303030302b30303a3030222c2272223a222f6f6f62692f7769746e657373222c2261223a7b22616964223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2275726c73223a5b22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424e564342396f5a53586663394772625f734b384c6e57314c56714b516868503766334141435477342d6a61222c22687474703a2f2f3132372e302e302e313a353634322f6f6f62692f454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a352f7769746e6573732f424645634e4b4769793149643857757952726a656a6e6d587a694e63666e61794b6a313141364a494764324b225d7d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi": {
+                "oobialias": "Alice",
+                "said": null,
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": null,
+              "oobi": "http://127.0.0.1:5642/oobi"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "json_not_a_reply",
+      "note": "A KERI message that is not a reply, as application/json.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "json_not_keri",
+      "note": "JSON that is not a KERI message: keripy raises and leaves it requested.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [
+        {
+          "body_hex": "7b2261223a317d",
+          "valid": false,
+          "said": null
+        }
+      ],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json",
+              "aid": null,
+              "body_hex": "7b2261223a317d"
+            }
+          ],
+          "error": "ShortageError: Need more raw bytes to smell full version string.",
+          "tables": {
+            "oobis": {},
+            "coobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "not_an_oobi",
+      "note": "A URL that matches no OOBI form: keripy leaves it queued.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/contacts/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        },
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [],
+          "error": null,
+          "tables": {
+            "oobis": {
+              "http://127.0.0.1:5642/contacts/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5": {
+                "oobialias": null,
+                "said": null,
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              },
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/": {
+                "oobialias": null,
+                "said": null,
+                "cid": null,
+                "eid": null,
+                "role": null,
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": null,
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {},
+            "moobi": {}
+          },
+          "cues": [],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "non_http_scheme",
+      "note": "keripy asks for an OOBI of any scheme.",
+      "queued": [
+        {
+          "url": "ftp://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "ftp://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "ftp://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": null,
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "ftp://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "requeued_after_resolved",
+      "note": "Queued again after it resolved: keripy asks again and keeps the first record.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:10.000000+00:00",
+          "queued": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "alias": "Alice",
+              "date": "2026-12-03T00:00:10.000000+00:00"
+            }
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "resolved",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    },
+    {
+      "name": "requeued_after_failed",
+      "note": "Queued again after it failed, then resolved: keripy cues it resolved but keeps it failed.",
+      "queued": [
+        {
+          "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+          "alias": null,
+          "date": "2026-12-03T00:00:00.000000+00:00"
+        }
+      ],
+      "schemas": [],
+      "passes": [
+        {
+          "now": "2026-12-03T00:00:00.000000+00:00",
+          "queued": [],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 500,
+              "content_type": "text/plain",
+              "aid": null,
+              "body_hex": ""
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "failed",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [],
+          "contacts": [],
+          "schemas_pinned": []
+        },
+        {
+          "now": "2026-12-03T00:00:10.000000+00:00",
+          "queued": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "alias": "Alice",
+              "date": "2026-12-03T00:00:10.000000+00:00"
+            }
+          ],
+          "responses": [
+            {
+              "url": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+              "status": 200,
+              "content_type": "application/json+cesr",
+              "aid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "body_hex": "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+            }
+          ],
+          "error": null,
+          "tables": {
+            "oobis": {},
+            "coobi": {},
+            "eoobi": {},
+            "roobi": {
+              "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja": {
+                "oobialias": null,
+                "said": null,
+                "cid": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+                "eid": "BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja",
+                "role": "witness",
+                "date": "2026-12-03T00:00:00.000000+00:00",
+                "state": "failed",
+                "urls": null,
+                "retries": 0
+              }
+            },
+            "moobi": {}
+          },
+          "cues": [
+            {
+              "kin": "resolved",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "parsed_hex": [
+            "7b2276223a224b45524931304a534f4e3030303132625f222c2274223a22696370222c2264223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2269223a22454d2d5746444c4f364e782d676d564d506c345668694b52687373426e6454514233686f434f473867497a35222c2273223a2230222c226b74223a2231222c226b223a5b224449714934393130436647565f564c624c54793658584c4b5a776d5f485a5153475f4e306941473044323963225d2c226e74223a2231222c226e223a5b22454851457465536c62593864725436514e304d4e4647716c516c7657654372493165764b394c375430616b49225d2c226274223a2230222c2262223a5b5d2c2263223a5b5d2c2261223a5b5d7d2d41414241414136706c6d64503079515034524d30412d31464275497352687534484232642d6e754c6464623071583537644c385f784f32704f4265434f736c544147763370356133546d4248474e4f53715969305834747541344d"
+          ],
+          "contacts": [
+            {
+              "pre": "EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5",
+              "alias": "Alice",
+              "oobi": "http://127.0.0.1:5642/oobi/EM-WFDLO6Nx-gmVMPl4VhiKRhssBndTQB3hoCOG8gIz5/witness/BNVCB9oZSXfc9Grb_sK8LnW1LVqKQhhP7f3AACTw4-ja"
+            }
+          ],
+          "schemas_pinned": []
+        }
+      ]
+    }
+  ]
+}
