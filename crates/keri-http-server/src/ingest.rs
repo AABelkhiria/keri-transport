@@ -14,7 +14,7 @@
 //! | `503` | resolving and delivering took longer than the deadline |
 //!
 //! The destination is resolved first, so its refusal wins over the others. Statuses follow
-//! keripy's `HttpEnd`; unlike keripy, a `POST` body is passed on as received, not re-serialized.
+//! keripy's `HttpEnd`. A `POST` body is passed on as received.
 
 use core::future::Future;
 use std::sync::Arc;
