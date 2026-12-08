@@ -309,6 +309,23 @@ fn differs(
             expected.contacts.clear();
             expected.parsed.clear();
         }
+        // An empty `KERI-AID` names nobody; keripy takes it as the identifier and records no contact.
+        ("role_aid_header_empty", 0) => {
+            let named = url.split("/oobi/").nth(1).and_then(|rest| rest.split('/').next());
+            let mut record = expected.take("roobi", url)?;
+            set(&mut record, "cid", json!(named))?;
+            let alias = record
+                .get("oobialias")
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .to_owned();
+            expected.put("roobi", url, record)?;
+            expected.contacts = vec![Contact {
+                pre: named.unwrap_or_default().to_owned(),
+                alias,
+                oobi: url.to_owned(),
+            }];
+        }
         // keripy's parser loops forever on an incomplete stream; this test's handler accepts it.
         ("cesr_truncated" | "cesr_plain_json", 0) => expected.settle("coobi", url, "resolved")?,
         // A JSON body read as a schema settles with a cue; keripy raises none.

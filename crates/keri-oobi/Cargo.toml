@@ -1,6 +1,6 @@
 [package]
 name = "keri-oobi"
-version = "0.1.0"
+version = "0.1.1"
 description = "KERI OOBI resolution: the URL grammar, durable records and the resolution state machine"
 edition.workspace = true
 rust-version.workspace = true

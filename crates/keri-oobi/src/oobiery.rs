@@ -284,7 +284,7 @@ impl<S: OobiStore> Oobiery<S> {
                 content_type,
                 aid,
                 body,
-            } => (status, content_type, aid, body),
+            } => (status, content_type, aid.filter(|aid| !aid.is_empty()), body),
         };
         // The record leaves `Requested` only once its next table holds it.
         if status == 404 {
