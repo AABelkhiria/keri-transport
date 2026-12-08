@@ -614,3 +614,22 @@ fn a_stream_answered_for_another_identifier_fails_unread() -> Outcome {
     );
     Ok(())
 }
+
+#[test]
+fn an_empty_keri_aid_names_nobody() -> Outcome {
+    let (oobiery, recorder, settled) = resolve(
+        WITNESS,
+        Some("Alice"),
+        answer(200, media::JSON_CESR, Some(""), b"stream"),
+    )?;
+    assert_eq!(settled, Some(cue(State::Resolved, WITNESS)));
+    assert_eq!(
+        oobiery.settled(WITNESS)?.and_then(|record| record.cid),
+        Some("EA".to_owned())
+    );
+    assert_eq!(
+        recorder.contacts,
+        [("EA".to_owned(), "Alice".to_owned(), WITNESS.to_owned())]
+    );
+    Ok(())
+}

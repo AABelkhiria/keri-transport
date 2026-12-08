@@ -126,6 +126,10 @@ fuzz_target!(|data: &[u8]| {
                 .iter()
                 .all(|(_, record)| record.state.is_some() == (table == Table::Settled))
         );
+        assert!(
+            records.iter().all(|(_, record)| record.cid.as_deref() != Some("")),
+            "a record names an empty identifier"
+        );
         if lines.next().is_none() && last_failure.is_none_or(|failed| failed + 16 < PASSES) {
             assert!(
                 table == Table::Settled || records.is_empty(),

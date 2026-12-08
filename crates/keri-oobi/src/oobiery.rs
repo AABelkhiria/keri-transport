@@ -9,19 +9,16 @@
 //! queued again after a delay, a bounded number of times. A multi-OOBI answer queues the OOBIs
 //! it lists and settles once they all have.
 //!
-//! # Differences from keripy
+//! # What fails
 //!
-//! - A queued URL that is not an `http` or `https` OOBI fails; keripy may leave it queued or fetch it anyway.
-//! - An OOBI that is still not found after the last retry fails with a cue; keripy drops it.
-//! - A request that cannot be sent is retried like a `404`; keripy waits forever.
-//! - A response with no content type, or JSON that is neither a schema nor a reply, fails; keripy raises.
-//! - A multi-OOBI answer fails if it names another identifier, could loop, or lists too many URLs.
-//! - A settled multi-OOBI leaves [`Table::Multi`] and raises a cue; keripy does neither.
-//! - Every settled OOBI raises a cue; keripy raises none for a schema served as plain JSON.
-//! - A settled record replaces an earlier one for the same URL; keripy keeps the first.
-//! - A stream answered for an identifier other than the one the OOBI names fails; keripy resolves it.
-//! - A multi-OOBI answer is read as JSON and its SAID is not checked, since it is unsigned.
-//! - The handler says whether a CESR stream was acceptable; keripy resolves whatever it parsed.
+//! - A queued URL that is not an `http` or `https` OOBI.
+//! - An OOBI still not found after the last retry.
+//! - A response with no content type, or JSON that is neither a schema nor a reply.
+//! - A multi-OOBI answer that names another identifier, could loop, or lists too many URLs.
+//! - A stream answered for an identifier other than the one the OOBI names, or one the handler
+//!   refuses.
+//!
+//! Every settled OOBI raises a cue, and its record replaces an earlier one for the same URL.
 
 use core::time::Duration;
 
@@ -287,7 +284,7 @@ impl<S: OobiStore> Oobiery<S> {
                 content_type,
                 aid,
                 body,
-            } => (status, content_type, aid, body),
+            } => (status, content_type, aid.filter(|aid| !aid.is_empty()), body),
         };
         // The record leaves `Requested` only once its next table holds it.
         if status == 404 {

@@ -276,8 +276,7 @@ const fn base64_value(byte: u8) -> Option<u8> {
 
 /// Rebuilds a stream from a received request: the body, then the `CESR-ATTACHMENT` value.
 ///
-/// Differs from keripy: the body is not checked as JSON (keripy answers 400; that is the
-/// caller's job) and is kept as received rather than re-serialized.
+/// The body is kept as received; checking that it is JSON is the caller's job.
 ///
 /// # Errors
 ///
