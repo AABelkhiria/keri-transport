@@ -10,7 +10,12 @@ use libfuzzer_sys::fuzz_target;
 
 fn policies() -> [AddressPolicy; 4] {
     let open = AddressPolicy::new();
-    [open, open.deny_loopback(), open.deny_private(), open.deny_loopback().deny_private()]
+    [
+        open,
+        open.deny_loopback(),
+        open.deny_private(),
+        open.deny_loopback().deny_private(),
+    ]
 }
 
 fn check(address: IpAddr) {
