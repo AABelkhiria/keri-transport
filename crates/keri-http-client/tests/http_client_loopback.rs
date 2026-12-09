@@ -484,3 +484,144 @@ async fn a_stream_checks_its_headers_too() -> Result<(), Box<dyn Error>> {
     assert!(matches!(outcome, Err(TransportError::Http { .. })), "{outcome:?}");
     Ok(())
 }
+
+/// Refusing addresses, with host names answered from a script.
+mod addresses {
+    use std::collections::BTreeMap;
+    use std::net::IpAddr;
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    use keri_http_client::keri_http::message::Response;
+    use keri_http_client::{AddressPolicy, LookupFuture, Resolver};
+
+    use super::*;
+
+    /// Answers each name with its scripted addresses, and counts the lookups.
+    #[derive(Debug, Default)]
+    struct Scripted {
+        hosts: BTreeMap<&'static str, Vec<IpAddr>>,
+        asked: AtomicUsize,
+    }
+
+    impl Resolver for Scripted {
+        fn lookup(&self, host: &str) -> LookupFuture {
+            self.asked.fetch_add(1, Ordering::SeqCst);
+            let found = self.hosts.get(host).cloned().unwrap_or_default();
+            Box::pin(async move { Ok(found) })
+        }
+    }
+
+    fn scripted(hosts: &[(&'static str, &[&str])]) -> Result<Arc<Scripted>, Box<dyn Error>> {
+        let mut script = Scripted::default();
+        for (name, addresses) in hosts {
+            let parsed: Result<Vec<IpAddr>, _> = addresses.iter().map(|address| address.parse()).collect();
+            script.hosts.insert(name, parsed?);
+        }
+        Ok(Arc::new(script))
+    }
+
+    fn transport(resolver: &Arc<Scripted>, policy: AddressPolicy) -> Result<HttpTransport, Box<dyn Error>> {
+        Ok(HttpTransport::builder()
+            .allow_plaintext()
+            .address_policy(policy)
+            .resolver(Arc::clone(resolver) as Arc<dyn Resolver>)
+            .build()?)
+    }
+
+    async fn server() -> Result<Loopback, Box<dyn Error>> {
+        Loopback::start(Behaviour::reply("200 OK", &[], b"ok")).await
+    }
+
+    /// The server's URL with `host` in place of its address.
+    fn named(server: &Loopback, host: &str) -> String {
+        server.url("/a").replace("127.0.0.1", host)
+    }
+
+    fn refused(outcome: &Result<Response, TransportError>) -> bool {
+        matches!(outcome, Err(TransportError::Refused { .. }))
+    }
+
+    #[tokio::test]
+    async fn a_name_is_judged_by_the_address_it_resolves_to() -> Result<(), Box<dyn Error>> {
+        let server = server().await?;
+        let names = scripted(&[
+            ("witness.example", &["127.0.0.1"]),
+            ("metadata.example", &["169.254.169.254"]),
+            ("mapped.example", &["::ffff:169.254.169.254"]),
+            ("both.example", &["169.254.169.254", "127.0.0.1"]),
+            ("inside.example", &["10.0.0.1", "fd00::1"]),
+        ])?;
+        let open = transport(&names, AddressPolicy::default())?;
+
+        assert_eq!(
+            open.execute(get(&named(&server, "witness.example"))?).await?.body(),
+            b"ok"
+        );
+        assert!(refused(&open.execute(get(&named(&server, "metadata.example"))?).await));
+        assert!(refused(&open.execute(get(&named(&server, "mapped.example"))?).await));
+        // Only the allowed address of a name is connected to.
+        assert_eq!(open.execute(get(&named(&server, "both.example"))?).await?.body(), b"ok");
+        assert!(open.open(get(&named(&server, "metadata.example"))?).await.is_err());
+        assert_eq!(server.accepted(), 2);
+
+        let strict = transport(&names, AddressPolicy::new().deny_loopback().deny_private())?;
+        for host in ["witness.example", "both.example", "inside.example"] {
+            assert!(refused(&strict.execute(get(&named(&server, host))?).await), "{host}");
+        }
+        assert_eq!(server.accepted(), 2);
+        assert_eq!(names.asked.load(Ordering::SeqCst), 8);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn an_address_written_out_is_refused_without_a_lookup() -> Result<(), Box<dyn Error>> {
+        let server = server().await?;
+        let names = scripted(&[])?;
+        let open = transport(&names, AddressPolicy::default())?;
+        for url in [
+            "http://169.254.169.254/latest/meta-data",
+            "http://[::ffff:169.254.169.254]/a",
+            "http://[fe80::1]/a",
+            "https://100.100.100.200/a",
+        ] {
+            assert!(refused(&open.execute(get(url)?).await), "{url}");
+        }
+        assert_eq!(open.execute(get(&server.url("/a"))?).await?.body(), b"ok");
+
+        let strict = transport(&names, AddressPolicy::new().deny_loopback())?;
+        assert!(refused(&strict.execute(get(&server.url("/a"))?).await));
+        assert!(refused(
+            &strict.execute(get(&named(&server, "[::ffff:127.0.0.1]"))?).await
+        ));
+        assert_eq!(server.accepted(), 1);
+        assert_eq!(names.asked.load(Ordering::SeqCst), 0);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn a_redirect_is_answered_and_not_followed() -> Result<(), Box<dyn Error>> {
+        let server = Loopback::start(Behaviour::reply(
+            "302 Found",
+            &[("Location", "http://169.254.169.254/latest/meta-data")],
+            b"",
+        ))
+        .await?;
+        let names = scripted(&[])?;
+        let response = transport(&names, AddressPolicy::default())?
+            .execute(get(&server.url("/oobi"))?)
+            .await?;
+        assert_eq!(response.status().as_u16(), 302);
+        assert_eq!(server.accepted(), 1);
+        Ok(())
+    }
+
+    #[tokio::test]
+    async fn a_name_without_an_address_fails_to_connect() -> Result<(), Box<dyn Error>> {
+        let names = scripted(&[("nowhere.example", &[])])?;
+        let outcome = transport(&names, AddressPolicy::default())?
+            .execute(get("http://nowhere.example/a")?)
+            .await;
+        assert!(matches!(outcome, Err(TransportError::Connect { .. })), "{outcome:?}");
+        Ok(())
+    }
+}
