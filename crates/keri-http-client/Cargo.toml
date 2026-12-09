@@ -1,6 +1,6 @@
 [package]
 name = "keri-http-client"
-version = "0.1.0"
+version = "0.1.1"
 description = "The HTTP client KERI services use to reach witnesses, OOBI endpoints and peers, with deadlines, retries and streaming"
 edition.workspace = true
 rust-version.workspace = true
