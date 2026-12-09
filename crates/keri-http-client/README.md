@@ -37,7 +37,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`http://` is allowed only to loopback unless the builder says otherwise.
+`http://` is allowed only to loopback unless the builder says otherwise. Link-local and metadata
+addresses are always refused, judged on the address a host resolves to; `AddressPolicy` can also
+deny loopback and private ranges.
 
 ## Development
 
