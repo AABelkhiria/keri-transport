@@ -17,6 +17,7 @@ use keri_http::error::HttpError;
 use keri_http::header::{HeaderError, HeaderName, HeaderValue, Headers};
 use keri_http::message::{Method, Request, Response, StatusCode};
 
+use crate::address::{AddressPolicy, Denied, Guarded, Resolver, System};
 use crate::error::TransportError;
 use crate::stream::{BodyStream, ChunkFuture, ResponseStream};
 use crate::transport::{StreamFuture, Transport, TransportFuture};
@@ -154,6 +155,8 @@ pub struct HttpTransportBuilder {
     idle_timeout: Option<Duration>,
     plaintext: Plaintext,
     single_valued: SingleValuedHeaders,
+    addresses: AddressPolicy,
+    resolver: Arc<dyn Resolver>,
 }
 
 impl Default for HttpTransportBuilder {
@@ -163,6 +166,8 @@ impl Default for HttpTransportBuilder {
             idle_timeout: None,
             plaintext: Plaintext::Loopback,
             single_valued: SingleValuedHeaders::default(),
+            addresses: AddressPolicy::default(),
+            resolver: Arc::new(System),
         }
     }
 }
@@ -209,6 +214,20 @@ impl HttpTransportBuilder {
         self
     }
 
+    /// Sets which addresses may be connected to; by default all but those always refused.
+    #[must_use]
+    pub const fn address_policy(mut self, policy: AddressPolicy) -> Self {
+        self.addresses = policy;
+        self
+    }
+
+    /// Looks host names up with `resolver` instead of the system's.
+    #[must_use]
+    pub fn resolver(mut self, resolver: Arc<dyn Resolver>) -> Self {
+        self.resolver = resolver;
+        self
+    }
+
     /// Builds the transport, loading the platform's certificate roots.
     ///
     /// # Errors
@@ -221,7 +240,11 @@ impl HttpTransportBuilder {
             .map_err(|error| TransportError::connect(format!("cannot read the platform trust store: {error}")))?
             .https_or_http()
             .enable_all_versions();
-        let mut connector = HttpConnector::new();
+        // The connector connects only to what the resolver returns.
+        let mut connector = HttpConnector::new_with_resolver(Guarded {
+            resolver: self.resolver,
+            policy: self.addresses,
+        });
         connector.enforce_http(false);
 
         Ok(HttpTransport {
@@ -230,6 +253,7 @@ impl HttpTransportBuilder {
             idle_timeout: self.idle_timeout,
             plaintext: self.plaintext,
             single_valued: Arc::new(self.single_valued),
+            addresses: self.addresses,
         })
     }
 }
@@ -254,11 +278,12 @@ impl HttpTransportBuilder {
 /// ```
 #[derive(Clone)]
 pub struct HttpTransport {
-    client: Arc<Client<hyper_rustls::HttpsConnector<HttpConnector>, Full<Bytes>>>,
+    client: Arc<Client<hyper_rustls::HttpsConnector<HttpConnector<Guarded>>, Full<Bytes>>>,
     deadline: Duration,
     idle_timeout: Option<Duration>,
     plaintext: Plaintext,
     single_valued: Arc<SingleValuedHeaders>,
+    addresses: AddressPolicy,
 }
 
 impl fmt::Debug for HttpTransport {
@@ -269,6 +294,7 @@ impl fmt::Debug for HttpTransport {
             .field("deadline", &self.deadline)
             .field("idle_timeout", &self.idle_timeout)
             .field("plaintext", &self.plaintext)
+            .field("addresses", &self.addresses)
             .field("single_valued", &self.single_valued.names)
             .finish_non_exhaustive()
     }
@@ -308,7 +334,13 @@ impl HttpTransport {
         &self.single_valued
     }
 
-    /// Converts a request and checks it against the plaintext policy.
+    /// Returns which addresses may be connected to.
+    #[must_use]
+    pub const fn address_policy(&self) -> AddressPolicy {
+        self.addresses
+    }
+
+    /// Converts a request and checks it against the plaintext and address policies.
     fn prepare(&self, request: &Request) -> Result<hyper::Request<Full<Bytes>>, TransportError> {
         let outgoing = build_outgoing(request)?;
         if request.url().scheme() != "https" && !self.plaintext.admits(outgoing.uri().host()) {
@@ -316,6 +348,14 @@ impl HttpTransport {
                 reason: "http is not allowed to this host; use https",
             }
             .into());
+        }
+        // The connector does not resolve a host that is an address.
+        if !outgoing
+            .uri()
+            .host()
+            .is_some_and(|host| self.addresses.admits_literal(host))
+        {
+            return Err(TransportError::refused(Denied.to_string()));
         }
         Ok(outgoing)
     }
@@ -426,6 +466,13 @@ async fn read_body(mut body: Incoming, limit: usize) -> Result<Vec<u8>, Transpor
 
 /// Describes a failure to reach the server, with its causes.
 fn connect_error(error: &hyper_util::client::legacy::Error) -> TransportError {
+    let mut cause: Option<&(dyn std::error::Error + 'static)> = Some(error);
+    while let Some(error) = cause {
+        if error.is::<Denied>() {
+            return TransportError::refused(Denied.to_string());
+        }
+        cause = error.source();
+    }
     TransportError::connect(chain(error))
 }
 

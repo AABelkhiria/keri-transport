@@ -3,6 +3,19 @@
 > Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 > and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-09
+
+### Added
+
+- `AddressPolicy`: which addresses a transport may connect to, checked on the resolved address.
+- `HttpTransportBuilder::address_policy` and `HttpTransport::address_policy`.
+- `Resolver` and `HttpTransportBuilder::resolver`, to look host names up another way.
+
+### Changed
+
+- `HttpTransport` refuses link-local, metadata, multicast, broadcast and reserved addresses
+  with `TransportError::Refused`.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

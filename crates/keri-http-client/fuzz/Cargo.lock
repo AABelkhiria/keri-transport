@@ -304,7 +304,7 @@ version = "0.1.0"
 
 [[package]]
 name = "keri-http-client"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "getrandom 0.3.4",
  "http",
@@ -315,6 +315,7 @@ dependencies = [
  "keri-http",
  "rustls",
  "tokio",
+ "tower-service",
 ]
 
 [[package]]

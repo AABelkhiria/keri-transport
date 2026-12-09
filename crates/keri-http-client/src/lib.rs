@@ -7,6 +7,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod address;
 pub mod cesr;
 pub mod error;
 pub mod events;
@@ -20,6 +21,7 @@ pub mod transport;
 /// The request and response types this crate sends and returns.
 pub use keri_http;
 
+pub use address::{AddressPolicy, LookupFuture, Resolver};
 pub use error::TransportError;
 pub use events::EventStream;
 pub use http_client::{HttpTransport, HttpTransportBuilder, SingleValuedHeaders};

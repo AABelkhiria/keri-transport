@@ -45,7 +45,8 @@ pub enum TransportError {
         /// How many requests it had already answered.
         answered: usize,
     },
-    /// A layer above the transport refused to send the request. Never retried.
+    /// The request was not sent: the transport may not connect to its host, or a layer above
+    /// refused it. Never retried.
     Refused {
         /// Bounded description of why.
         message: String,
