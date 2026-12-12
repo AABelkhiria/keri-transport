@@ -235,6 +235,7 @@ impl HttpTransportBuilder {
     /// Returns [`TransportError::Connect`] when the platform's trust store cannot be read.
     pub fn build(self) -> Result<HttpTransport, TransportError> {
         // An explicit provider: the process default panics when more than one is compiled in.
+        #[expect(deprecated, reason = "ring lacks post-quantum key exchange")]
         let https = hyper_rustls::HttpsConnectorBuilder::new()
             .with_provider_and_native_roots(rustls::crypto::ring::default_provider())
             .map_err(|error| TransportError::connect(format!("cannot read the platform trust store: {error}")))?

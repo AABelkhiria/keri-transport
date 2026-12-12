@@ -9,6 +9,7 @@ use rustls::crypto::{CryptoProvider, ring};
 #[test]
 fn the_transport_ignores_the_process_default_rustls_provider() -> Result<(), Box<dyn Error>> {
     // A default the transport could not use: it offers no cipher suites.
+    #[expect(deprecated, reason = "ring lacks post-quantum key exchange")]
     let unusable = CryptoProvider {
         cipher_suites: Vec::new(),
         ..ring::default_provider()
