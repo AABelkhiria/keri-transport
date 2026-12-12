@@ -9,6 +9,10 @@
 
 - Require keri-http-client 0.1.1.
 
+### Fixed
+
+- Require serde_json 1.0.157.
+
 ## [0.1.1] - 2026-12-08
 
 ### Fixed

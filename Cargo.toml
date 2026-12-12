@@ -27,7 +27,7 @@ keri-http = { version = "0.1.0", path = "crates/keri-http" }
 keri-http-client = { version = "0.1.1", path = "crates/keri-http-client" }
 
 serde = { version = "1.0.228", default-features = false }
-serde_json = { version = "1.0.151", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 tokio = { version = "1.53.1", default-features = false }
 
 criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
