@@ -3,6 +3,15 @@
 > Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 > and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-13
+
+### Changed
+
+- TLS uses the Graviola crypto provider, and offers the post-quantum X25519MLKEM768 key exchange
+  first. `HttpTransportBuilder::build` refuses a CPU Graviola cannot use with
+  `TransportError::Connect`.
+- Require getrandom 0.4.4.
+
 ## [0.1.1] - 2026-12-09
 
 ### Added

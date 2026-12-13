@@ -3,6 +3,16 @@
 > Following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 > and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Require keri-http-client 0.1.1.
+
+### Fixed
+
+- Require serde_json 1.0.157.
+
 ## [0.1.1] - 2026-12-08
 
 ### Fixed

@@ -232,11 +232,18 @@ impl HttpTransportBuilder {
     ///
     /// # Errors
     ///
-    /// Returns [`TransportError::Connect`] when the platform's trust store cannot be read.
+    /// Returns [`TransportError::Connect`] when the platform's trust store cannot be read, or when
+    /// the CPU lacks the instructions the TLS provider needs.
     pub fn build(self) -> Result<HttpTransport, TransportError> {
+        // Graviola asserts on an unsupported CPU at its first operation; refuse here instead.
+        if !graviola::util::is_cpu_supported() {
+            return Err(TransportError::connect(
+                "this CPU lacks the instructions the TLS provider needs",
+            ));
+        }
         // An explicit provider: the process default panics when more than one is compiled in.
         let https = hyper_rustls::HttpsConnectorBuilder::new()
-            .with_provider_and_native_roots(rustls::crypto::ring::default_provider())
+            .with_provider_and_native_roots(rustls_graviola::default_provider())
             .map_err(|error| TransportError::connect(format!("cannot read the platform trust store: {error}")))?
             .https_or_http()
             .enable_all_versions();
