@@ -22,7 +22,7 @@ license = "Apache-2.0 OR MIT"
 repository = "https://github.com/AABelkhiria/keri-transport"
 
 [workspace.dependencies]
-keri-cesr = { version = "0.1.1", features = ["crypto"] }
+keri-cesr = { version = "0.1.2", features = ["crypto"] }
 keri-http = { version = "0.1.0", path = "crates/keri-http" }
 keri-http-client = { version = "0.1.1", path = "crates/keri-http-client" }
 
